@@ -16,8 +16,11 @@ function App() {
     // Log startup information and check database status
     logStartupInfo();
     
-    // Check if user is already logged in
-    checkAuthStatus();
+    // Clear any existing auth data on page refresh
+    authService.logout();
+    setUser(null);
+    setIsAuthenticated(false);
+    setScreen('login');
     
     // Check database status after a short delay to ensure backend is ready
     const checkDB = async () => {
@@ -27,33 +30,6 @@ function App() {
     
     checkDB();
   }, []);
-
-  const checkAuthStatus = async () => {
-    try {
-      if (authService.isAuthenticated()) {
-        const currentUser = authService.getCurrentUser();
-        const authStatus = await authService.checkAuthStatus();
-        
-        if (authStatus.authenticated && currentUser) {
-          setUser(currentUser);
-          setIsAuthenticated(true);
-          setScreen('inventory');
-        } else {
-          // Token invalid, clear auth
-          authService.logout();
-          setUser(null);
-          setIsAuthenticated(false);
-          setScreen('login');
-        }
-      }
-    } catch (error) {
-      console.error('Auth check failed:', error);
-      authService.logout();
-      setUser(null);
-      setIsAuthenticated(false);
-      setScreen('login');
-    }
-  };
 
   const handleLogin = (userData) => {
     console.log('Login successful:', userData);

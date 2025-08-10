@@ -13,8 +13,8 @@ let transporter = nodemailer.createTransport({
   port: 587,
   secure: false,
   auth: {
-    user: "chowdaryvineelan@gmail.com",
-    pass: "hofqiafgrndodcsr" // Your Gmail App Password
+    user: "invexis.test@gmail.com",
+    pass: "cuthkgxcoxfctuwe" // Your Gmail App Password
   },
   tls: {
     rejectUnauthorized: false
@@ -85,7 +85,7 @@ async function sendVerificationEmail(toEmail, token, name) {
   `;
 
   const mailOptions = {
-    from: `"INVEXIS" <chowdaryvineelan@gmail.com>`,
+    from: `"INVEXIS" <invexis.test@gmail.com>`,
     to: toEmail,
     subject: '🔐 Please Verify Your Email Address - INVEXIS',
     html,
