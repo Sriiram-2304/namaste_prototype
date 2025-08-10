@@ -5,13 +5,19 @@ import LoginScreen from './components/LoginScreen';
 import SignUpScreen from './components/SignUpScreen';
 import ForgotPasswordScreen from './components/ForgotPasswordScreen';
 import { checkDatabaseStatus, logStartupInfo } from './services/dbStatusService';
+import authService from './services/authService';
 
 function App() {
   const [screen, setScreen] = useState('login');
+  const [user, setUser] = useState(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   useEffect(() => {
     // Log startup information and check database status
     logStartupInfo();
+    
+    // Check if user is already logged in
+    checkAuthStatus();
     
     // Check database status after a short delay to ensure backend is ready
     const checkDB = async () => {
@@ -22,12 +28,48 @@ function App() {
     checkDB();
   }, []);
 
+  const checkAuthStatus = async () => {
+    try {
+      if (authService.isAuthenticated()) {
+        const currentUser = authService.getCurrentUser();
+        const authStatus = await authService.checkAuthStatus();
+        
+        if (authStatus.authenticated && currentUser) {
+          setUser(currentUser);
+          setIsAuthenticated(true);
+          setScreen('inventory');
+        } else {
+          // Token invalid, clear auth
+          authService.logout();
+          setUser(null);
+          setIsAuthenticated(false);
+          setScreen('login');
+        }
+      }
+    } catch (error) {
+      console.error('Auth check failed:', error);
+      authService.logout();
+      setUser(null);
+      setIsAuthenticated(false);
+      setScreen('login');
+    }
+  };
+
+  const handleLogin = (userData) => {
+    console.log('Login successful:', userData);
+    setUser(userData);
+    setIsAuthenticated(true);
+    setScreen('inventory');
+  };
+
+
+
   return (
     <div className="App">
       <main className="app-main">
         {screen === 'login' && (
           <LoginScreen
-            onLogin={() => setScreen('inventory')}
+            onLogin={handleLogin}
             onForgotPassword={() => setScreen('forgot')}
             onSignUp={() => setScreen('signup')}
           />
@@ -48,7 +90,11 @@ function App() {
             onSendReset={(email) => alert('Reset link sent to: ' + email)}
           />
         )}
-        {screen === 'inventory' && <InventoryOverview />}
+        {screen === 'inventory' && (
+          <InventoryOverview 
+            user={user}
+          />
+        )}
       </main>
     </div>
   );

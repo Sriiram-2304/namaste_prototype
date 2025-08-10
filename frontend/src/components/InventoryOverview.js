@@ -13,7 +13,7 @@ import { faChevronUp } from '@fortawesome/free-solid-svg-icons';
 // API Configuration
 const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
 
-const InventoryOverview = () => {
+const InventoryOverview = ({ user }) => {
   const [activeTab, setActiveTab] = useState('overview');
   const [searchTerm, setSearchTerm] = useState('');
   const [currentFilter, setCurrentFilter] = useState('expiry-nearest');
@@ -30,7 +30,7 @@ const InventoryOverview = () => {
 
   // Stock in sub-tab state
   const [stockInTab, setStockInTab] = useState('scan');
-  
+
   // OCR data state
   const [ocrData, setOcrData] = useState(null);
   const [showStockInForm, setShowStockInForm] = useState(false);
@@ -41,7 +41,7 @@ const InventoryOverview = () => {
   // State for batch details
   const [batchDetails, setBatchDetails] = useState({});
   const [loadingBatches, setLoadingBatches] = useState(new Set());
-  
+
   // Auto-update state
   const [lastUpdateTime, setLastUpdateTime] = useState(new Date());
   const [autoUpdateEnabled, setAutoUpdateEnabled] = useState(true);
@@ -109,11 +109,11 @@ const InventoryOverview = () => {
           const now = new Date();
           const expiryDate = item.expiry_date ? new Date(item.expiry_date) : null;
           const daysToExpiry = expiryDate ? Math.ceil((expiryDate - now) / (1000 * 60 * 60 * 24)) : 999;
-          
+
           // Automatic status calculation
           let autoStatus = 'Good';
           let urgencyLevel = 'normal';
-          
+
           if (daysToExpiry < 0) {
             autoStatus = 'Expired';
             urgencyLevel = 'critical';
@@ -133,12 +133,12 @@ const InventoryOverview = () => {
             autoStatus = 'Fresh';
             urgencyLevel = 'normal';
           }
-          
+
           // Automatic stock level calculation
           const quantity = parseFloat(item.quantity) || 0;
           const minStock = item.minimum_stock_level || 0;
           const maxStock = item.maximum_stock_level || 0;
-          
+
           let stockStatus = 'adequate';
           if (quantity <= 0) {
             stockStatus = 'out-of-stock';
@@ -207,7 +207,7 @@ const InventoryOverview = () => {
 
       // Dynamic interval based on inventory urgency - automatic updates
       const updateInterval = () => {
-        const hasUrgentItems = inventoryItems.some(item => 
+        const hasUrgentItems = inventoryItems.some(item =>
           item.daysToExpiry <= 1 || item.stockLevel === 'low'
         );
         return hasUrgentItems ? 2000 : 5000; // 2s for urgent, 5s for normal
@@ -240,19 +240,19 @@ const InventoryOverview = () => {
   useEffect(() => {
     const clockInterval = setInterval(() => {
       setLastUpdateTime(new Date());
-      
+
       // Recalculate expiry status for all items automatically
       if (inventoryItems.length > 0 && autoUpdateEnabled) {
         const updatedItems = inventoryItems.map(item => {
           if (!item.expiryDate) return item;
-          
+
           const now = new Date();
           const expiryDate = new Date(item.expiryDate);
           const daysToExpiry = Math.ceil((expiryDate - now) / (1000 * 60 * 60 * 24));
-          
+
           let autoStatus = 'Good';
           let urgencyLevel = 'normal';
-          
+
           if (daysToExpiry < 0) {
             autoStatus = 'Expired';
             urgencyLevel = 'critical';
@@ -269,7 +269,7 @@ const InventoryOverview = () => {
             autoStatus = `Expires in ${daysToExpiry} days`;
             urgencyLevel = 'warning';
           }
-          
+
           return {
             ...item,
             daysToExpiry,
@@ -280,7 +280,7 @@ const InventoryOverview = () => {
             isExpiringSoon: daysToExpiry <= 3 && daysToExpiry >= 0
           };
         });
-        
+
         setInventoryItems(updatedItems);
       }
     }, 60000); // Update every minute for real-time expiry calculations
@@ -341,10 +341,10 @@ const InventoryOverview = () => {
     // Clear batch details cache on manual refresh
     setBatchDetails({});
     setLoadingBatches(new Set());
-    
+
     // Clear expanded cards to force fresh batch data on re-expansion
     setExpandedCards(new Set());
-    
+
     fetchInventoryData(true);
   }, [fetchInventoryData]);
 
@@ -474,7 +474,7 @@ const InventoryOverview = () => {
           delete newDetails[itemId];
           return newDetails;
         });
-        
+
         // Remove from loading batches if it was loading
         setLoadingBatches(prev => {
           const newSet = new Set(prev);
@@ -528,28 +528,28 @@ const InventoryOverview = () => {
     // Clear batch details cache so new batches will be fetched
     setBatchDetails({});
     setLoadingBatches(new Set());
-    
+
     // Also clear expanded cards to force re-expansion with fresh data
     setExpandedCards(new Set());
-    
+
     // Immediately refresh inventory data after successful stock-in
     fetchInventoryData(false);
-    
+
     // Auto-trigger notifications for low stock items after update
     setTimeout(() => {
-      const lowStockItems = inventoryItems.filter(item => 
+      const lowStockItems = inventoryItems.filter(item =>
         item.stockLevel === 'low' || item.stockLevel === 'out-of-stock'
       );
-      
+
       if (lowStockItems.length > 0) {
         console.log(`🚨 Auto-alert: ${lowStockItems.length} items need restocking`);
       }
-      
+
       // Auto-alert for expiring items
-      const expiringItems = inventoryItems.filter(item => 
+      const expiringItems = inventoryItems.filter(item =>
         item.urgencyLevel === 'critical' || item.urgencyLevel === 'urgent'
       );
-      
+
       if (expiringItems.length > 0) {
         console.log(`⏰ Auto-alert: ${expiringItems.length} items expiring soon`);
       }
@@ -582,7 +582,19 @@ const InventoryOverview = () => {
   return (
     <div className="container">
       <header className="app-header">
-        <h1>Inventory Management System</h1>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
+          <h1>Inventory Management System</h1>
+          {user && (
+            <div style={{ textAlign: 'right' }}>
+              <div style={{ fontSize: '14px', fontWeight: 'bold', color: '#333' }}>
+                Welcome, {user.name}
+              </div>
+              <div style={{ fontSize: '12px', color: '#666' }}>
+                {user.email}
+              </div>
+            </div>
+          )}
+        </div>
       </header>
       {/* Main Tabs */}
       <div className="top-tabs">
@@ -695,7 +707,7 @@ const InventoryOverview = () => {
                   <p>{error}</p>
                   <button onClick={handleRefresh} className="retry-btn">
                     Retry</button>
-                  </div>
+                </div>
               ) : filteredItems.length === 0 ? (
                 <div className="no-items">
                   {debouncedSearchTerm ? (
@@ -748,11 +760,11 @@ const InventoryOverview = () => {
                             <span className={`status-text ${getStatusClass(item.status, item.daysToExpiry)}`}>
                               {item.daysToExpiry < 0 ? '• EXPIRED' :
                                 item.daysToExpiry === 0 ? '• EXPIRES TODAY' :
-                                item.daysToExpiry === 1 ? '• EXPIRES TOMORROW' :
-                                item.daysToExpiry <= 7 ? `• EXPIRES IN ${item.daysToExpiry} DAYS` :
-                                item.daysToExpiry <= 30 ? '• FRESH' :
-                                item.daysToExpiry === 999 ? '• NO EXPIRY' :
-                                '• GOOD'}
+                                  item.daysToExpiry === 1 ? '• EXPIRES TOMORROW' :
+                                    item.daysToExpiry <= 7 ? `• EXPIRES IN ${item.daysToExpiry} DAYS` :
+                                      item.daysToExpiry <= 30 ? '• FRESH' :
+                                        item.daysToExpiry === 999 ? '• NO EXPIRY' :
+                                          '• GOOD'}
                             </span>
                           </div>
                         </div>
@@ -848,16 +860,16 @@ const InventoryOverview = () => {
               Manual Entry
             </div>
           </div>
-          
+
           {stockInTab === 'scan' && !showStockInForm && (
-            <BillScanner 
+            <BillScanner
               onItemsExtracted={handleOCRItemsExtracted}
               onError={handleOCRError}
             />
           )}
-          
+
           {(stockInTab === 'manual' || showStockInForm) && (
-            <StockInForm 
+            <StockInForm
               ocrData={ocrData}
               onBack={null}
               onSuccess={handleStockInSuccess}
