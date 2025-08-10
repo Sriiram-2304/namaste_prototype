@@ -1,165 +1,154 @@
-# 📱 Inventory Management System
+# � INvVEXIS - Inventory Management System
 
-A comprehensive restaurant inventory management system with OCR-powered receipt scanning, real-time tracking, and mobile-first design.
+A comprehensive restaurant inventory management system with authentication, OCR-powered receipt scanning, and real-time tracking.
 
-## 🚀 Quick Start
+## � Authkentication System
 
-```bash
-# Option 1: Windows (Recommended)
-start.bat
+• **User Registration** - Secure signup with email verification
+• **Email Verification** - JWT-based email confirmation system
+• **User Login** - Credential validation with database verification
+• **Session Management** - Secure authentication state handling
+• **Password Security** - Bcrypt hashing with strong password requirements
+• **Account Activation** - Only verified users can access the system
 
-# Option 2: Cross-platform
-npm start
+## 📊 Inventory Management
 
-# Option 3: Manual
-cd backend && npm start
-cd frontend && npm start  # New terminal
-```
+• **Real-time Inventory Overview** - Live stock levels with auto-refresh
+• **Batch Management** - FIFO system with expiry date tracking
+• **Stock Level Monitoring** - Current quantities and availability status
+• **Category Organization** - Vegetables, meat, dairy, spices, and custom categories
+• **Item Details** - Name, quantity, unit, category, and expiry information
+• **Search & Filter** - Find items by name, category, or expiry status
+• **Expandable Cards** - Detailed view with batch information
 
-## 🎯 Core Features
+## 📱 OCR Receipt Scanning
 
-### 📊 **Inventory Management**
-- **Real-time Inventory Overview** - Live stock levels with auto-refresh
-- **Batch Management** - FIFO system with expiry tracking
-- **Stock Alerts** - Low stock, expiry warnings, and overstocked notifications
-- **Multi-category Support** - Vegetables, meat, dairy, etc. with custom categories
+• **AI-Powered Extraction** - Google Gemini AI integration for text recognition
+• **Multi-format Support** - JPG, PNG, PDF receipt processing
+• **Intelligent Parsing** - Automatic item name and quantity extraction
+• **Preview System** - View scanned receipts before processing
+• **Error Handling** - Graceful fallbacks for failed scans
+• **Batch Processing** - Handle multiple receipts simultaneously
 
-### 📱 **OCR Receipt Scanning**
-- **AI-Powered Extraction** - Google Gemini AI + Python parser
-- **Multi-format Support** - JPG, PNG, PDF receipts
-- **Auto Stock-In Creation** - Direct conversion from scanned receipts
-- **Batch Processing** - Handle multiple receipts simultaneously
+## 📈 Stock Operations
 
-### 📈 **Stock Operations**
-- **Stock In** - Manual entry and OCR-assisted stock receiving
-- **Stock Out** - Waste tracking and usage recording
-- **Production Usage** - Track dish production with ingredient deduction
-- **Waste Management** - Categorized waste reasons with photo documentation
+• **Stock In Management** - Manual entry and OCR-assisted stock receiving
+• **Stock Out Tracking** - Waste recording and usage documentation
+• **Inventory Adjustments** - Real-time stock level updates
+• **Transaction History** - Complete audit trail of all operations
+• **Vendor Management** - Track suppliers and purchase records
+• **Cost Tracking** - Unit costs and total inventory valuation
 
-### 🔄 **Real-time Features**
-- **Live Updates** - Auto-refresh inventory data
-- **Mobile Responsive** - Optimized for tablets and phones
-- **Offline Drafts** - Save work locally when offline
-- **Photo Upload** - Compress and attach waste documentation
+## 🗑️ Waste Management
 
-## 🛠️ Backend API Features
+• **Waste Recording** - Document food waste with reasons
+• **Photo Documentation** - Attach images to waste entries
+• **Categorized Reasons** - Predefined waste categories (spoilage, overcooked, etc.)
+• **Quantity Tracking** - Accurate waste amount recording
+• **Image Compression** - Automatic photo optimization for storage
+• **Waste Analytics** - Track waste patterns and costs
 
-### Core APIs
-- **Health Check** (`/api/health`) - System status and database connectivity
-- **Menu Management** (`/api/menu/*`) - Items, categories, pricing
-- **User Management** (`/api/users/*`) - Staff roles and permissions
-- **Inventory Tracking** (`/api/inventory/*`) - Real-time stock levels
+## 🔄 Real-time Features
 
-### Advanced APIs
-- **OCR Processing** (`/api/ocr/*`) - Receipt scanning and item extraction
-- **Stock Operations** (`/api/stock-in/*`, `/api/wastage/*`) - Inventory transactions
-- **Usage Tracking** (`/api/usage/*`) - Production and consumption records
-- **Photo Management** (`/api/wastage/photos`) - Image upload and compression
+• **Auto-refresh System** - Live inventory updates every 30 seconds
+• **Real-time Expiry Calculations** - Dynamic days-to-expiry display
+• **Live Stock Alerts** - Instant notifications for low stock
+• **Responsive Updates** - Changes reflect immediately across the system
+• **Connection Status** - Visual indicators for system connectivity
+• **Background Sync** - Seamless data synchronization
 
-### Database Features
-- **PostgreSQL Backend** - Robust relational database
-- **FIFO Inventory** - First-in-first-out batch management
-- **Audit Trails** - Complete transaction history
-- **Data Validation** - Input sanitization and error handling
+## 🎨 User Interface
 
-## 🖥️ Frontend Features
+• **Mobile-First Design** - Optimized for tablets and smartphones
+• **Responsive Layout** - Adapts to all screen sizes
+• **Touch-Optimized** - Finger-friendly interface elements
+• **Dark Theme Support** - Professional dark color scheme
+• **Intuitive Navigation** - Tab-based interface with clear sections
+• **Loading States** - Visual feedback during operations
+• **Error Messages** - Clear user feedback for all actions
 
-### Main Modules
-- **Inventory Overview** - Dashboard with filtering and search
-- **Bill Scanner** - OCR interface with preview and processing
-- **Stock In Form** - Manual and assisted stock entry
-- **Stock Out Form** - Waste and usage tracking with photos
-- **OCR Test** - API testing and validation tools
+## 🛠️ Backend API System
 
-### UI/UX Features
-- **Mobile-First Design** - Touch-optimized interface
-- **Real-time Updates** - Live data refresh without page reload
-- **Image Compression** - Automatic photo optimization
-- **Draft Management** - Auto-save and restore functionality
-- **Responsive Layout** - Works on all screen sizes
+• **RESTful APIs** - Standard HTTP methods and status codes
+• **Health Monitoring** - System status and database connectivity checks
+• **Authentication Endpoints** - Signup, login, and verification APIs
+• **Inventory APIs** - CRUD operations for all inventory items
+• **OCR Processing** - Receipt scanning and text extraction endpoints
+• **Stock Management** - APIs for stock in/out operations
+• **Waste Tracking** - Waste recording and photo upload endpoints
+• **User Management** - User account and session management
+
+## 🗄️ Database Features
+
+• **PostgreSQL Backend** - Robust relational database system
+• **FIFO Inventory System** - First-in-first-out batch management
+• **Data Integrity** - Foreign key constraints and validation
+• **Audit Trails** - Complete transaction history tracking
+• **User Management** - Secure user accounts with role-based access
+• **Batch Tracking** - Individual batch records with expiry dates
+• **Vendor Records** - Supplier information and purchase history
+
+## 📧 Email System
+
+• **SMTP Integration** - Gmail-based email delivery
+• **HTML Email Templates** - Professional verification emails
+• **Token-based Verification** - Secure JWT tokens for email confirmation
+• **Automated Sending** - Instant email delivery on user registration
+• **Error Handling** - Graceful email delivery failure management
+• **Template Customization** - Branded email templates with company logo
+
+## 🔒 Security Features
+
+• **Password Validation** - Strong password requirements enforcement
+• **JWT Authentication** - Secure token-based session management
+• **Input Sanitization** - Protection against injection attacks
+• **CORS Configuration** - Proper cross-origin resource sharing
+• **Environment Variables** - Secure configuration management
+• **Database Transactions** - Atomic operations for data consistency
+• **Error Logging** - Comprehensive error tracking and monitoring
 
 ## 🌐 Network & Deployment
 
-### Auto IP Detection
-- **Smart Network Discovery** - Automatically finds your IP address
-- **Mobile Access URLs** - Shows correct mobile connection details
-- **Virtual Adapter Filtering** - Ignores VirtualBox/VMware interfaces
-- **Cross-platform Support** - Windows, Mac, Linux compatible
+• **Auto IP Detection** - Automatic network interface discovery
+• **Mobile Access URLs** - Dynamic mobile connection endpoints
+• **Cross-platform Support** - Windows, Mac, Linux compatibility
+• **Environment Configuration** - Flexible API URL management
+• **CORS Handling** - Proper cross-origin request management
+• **Error Recovery** - Graceful fallbacks and connection handling
 
-### Configuration
-- **Environment Variables** - Easy API URL configuration
-- **Database Flexibility** - Local PostgreSQL or cloud databases
-- **CORS Handling** - Proper cross-origin resource sharing
-- **Error Recovery** - Graceful fallbacks and error handling
+## 📱 Mobile Optimization
 
-## 📋 Available Scripts
+• **Touch Interface** - Optimized for finger navigation
+• **Responsive Design** - Adapts to phone and tablet screens
+• **Fast Loading** - Optimized assets and lazy loading
+• **Offline Capability** - Local storage for temporary data
+• **Image Compression** - Automatic photo size optimization
+• **Network Awareness** - Handles poor connectivity gracefully
 
-```bash
-npm start              # Start both servers with auto IP detection
-npm run backend        # Backend only
-npm run frontend       # Frontend only
-npm run get-ip         # Show network interfaces
-npm run setup          # Database setup
-```
+## � Deevelopment Features
 
-## 🔧 System Requirements
+• **Hot Reload** - Instant development updates
+• **Error Boundaries** - Graceful error handling in React
+• **Console Logging** - Comprehensive debugging information
+• **API Testing** - Built-in testing endpoints and utilities
+• **Database Seeding** - Sample data for development
+• **Environment Management** - Separate dev/production configurations
 
-- **Node.js** 16+ 
-- **PostgreSQL** 12+
-- **Python** 3.8+ (for OCR)
-- **Google API Key** (for OCR)
+## 📊 Data Management
 
-## 📁 Project Structure
+• **Real-time Sync** - Instant data updates across all clients
+• **Batch Operations** - Efficient bulk data processing
+• **Data Validation** - Client and server-side input validation
+• **Backup Systems** - Database backup and recovery procedures
+• **Migration Support** - Database schema version management
+• **Performance Optimization** - Efficient queries and indexing
 
-```
-├── backend/           # Node.js API server
-│   ├── routes/        # API endpoints
-│   ├── models/        # Database models
-│   ├── services/      # Business logic
-│   └── utils/         # Helper functions
-├── frontend/          # React web application
-│   ├── components/    # UI components
-│   ├── services/      # API clients
-│   └── utils/         # Frontend utilities
-├── uploads/           # File storage
-└── scripts/           # Setup and utility scripts
-```
+## 🎯 System Architecture
 
-## 🚀 Getting Started
-
-1. **Clone and Install**
-   ```bash
-   git clone <repository>
-   npm install
-   cd backend && npm install
-   cd ../frontend && npm install
-   ```
-
-2. **Setup Database**
-   ```bash
-   npm run setup
-   ```
-
-3. **Configure Environment**
-   ```bash
-   # backend/.env
-   DATABASE_URL=your_postgres_url
-   GOOGLE_API_KEY=your_google_api_key
-   ```
-
-4. **Start Application**
-   ```bash
-   npm start
-   ```
-
-5. **Access Application**
-   - Desktop: `http://localhost:3000`
-   - Mobile: Check console for IP address
-
-## 📱 Mobile Access
-
-The system automatically detects your network IP and provides mobile access URLs. Check the backend console for:
-```
-📱 Mobile access: http://192.168.1.100:3000
-🌐 API endpoint: http://192.168.1.100:5000
-```
+• **Frontend** - React.js with modern hooks and state management
+• **Backend** - Node.js with Express.js framework
+• **Database** - PostgreSQL with connection pooling
+• **Authentication** - JWT-based stateless authentication
+• **File Storage** - Local file system with organized structure
+• **API Design** - RESTful endpoints with consistent responses
+• **Error Handling** - Comprehensive error management throughout
