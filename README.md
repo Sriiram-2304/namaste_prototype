@@ -1,117 +1,165 @@
-# 📱 Inventory Management System with Auto IP Detection
+# 📱 Inventory Management System
 
-An OCR-powered inventory management system that automatically detects your network IP for seamless mobile access.
+A comprehensive restaurant inventory management system with OCR-powered receipt scanning, real-time tracking, and mobile-first design.
 
 ## 🚀 Quick Start
 
-### Option 1: Windows Batch File (Recommended)
 ```bash
-# Double-click start.bat or run:
+# Option 1: Windows (Recommended)
 start.bat
-```
 
-### Option 2: Node.js Script
-```bash
-npm start
-```
-
-### Option 3: Manual Start
-```bash
-# Start backend
-cd backend
+# Option 2: Cross-platform
 npm start
 
-# Start frontend (in new terminal)
-cd frontend  
-npm start
+# Option 3: Manual
+cd backend && npm start
+cd frontend && npm start  # New terminal
 ```
 
-## 🌐 Auto IP Detection Features
+## 🎯 Core Features
 
-- **Automatic IP Detection**: Detects your WiFi/Ethernet IP at startup
-- **Frontend Auto-Config**: Updates `frontend/.env` automatically
-- **Mobile Ready**: Shows correct mobile access URL
-- **Virtual Adapter Filtering**: Avoids VirtualBox/VMware IPs
+### 📊 **Inventory Management**
+- **Real-time Inventory Overview** - Live stock levels with auto-refresh
+- **Batch Management** - FIFO system with expiry tracking
+- **Stock Alerts** - Low stock, expiry warnings, and overstocked notifications
+- **Multi-category Support** - Vegetables, meat, dairy, etc. with custom categories
 
-## 📱 Mobile Access
+### 📱 **OCR Receipt Scanning**
+- **AI-Powered Extraction** - Google Gemini AI + Python parser
+- **Multi-format Support** - JPG, PNG, PDF receipts
+- **Auto Stock-In Creation** - Direct conversion from scanned receipts
+- **Batch Processing** - Handle multiple receipts simultaneously
 
-1. **Start the servers** using any method above
-2. **Check the backend console** for the mobile URL:
-   ```
-   📱 Mobile access: http://192.168.1.100:5000
-   🌐 Frontend should use: REACT_APP_API_URL=http://192.168.1.100:5000
-   ```
-3. **Open on mobile**: `http://192.168.1.100:3000`
+### 📈 **Stock Operations**
+- **Stock In** - Manual entry and OCR-assisted stock receiving
+- **Stock Out** - Waste tracking and usage recording
+- **Production Usage** - Track dish production with ingredient deduction
+- **Waste Management** - Categorized waste reasons with photo documentation
 
-## 🔧 Manual IP Configuration
+### 🔄 **Real-time Features**
+- **Live Updates** - Auto-refresh inventory data
+- **Mobile Responsive** - Optimized for tablets and phones
+- **Offline Drafts** - Save work locally when offline
+- **Photo Upload** - Compress and attach waste documentation
 
-If auto-detection fails:
+## 🛠️ Backend API Features
 
-```bash
-# Find your IP
-node get-ip.js
+### Core APIs
+- **Health Check** (`/api/health`) - System status and database connectivity
+- **Menu Management** (`/api/menu/*`) - Items, categories, pricing
+- **User Management** (`/api/users/*`) - Staff roles and permissions
+- **Inventory Tracking** (`/api/inventory/*`) - Real-time stock levels
 
-# Update frontend manually
-# Edit frontend/.env:
-REACT_APP_API_URL=http://YOUR_IP:5000
-```
+### Advanced APIs
+- **OCR Processing** (`/api/ocr/*`) - Receipt scanning and item extraction
+- **Stock Operations** (`/api/stock-in/*`, `/api/wastage/*`) - Inventory transactions
+- **Usage Tracking** (`/api/usage/*`) - Production and consumption records
+- **Photo Management** (`/api/wastage/photos`) - Image upload and compression
 
-## 🛠️ Troubleshooting
+### Database Features
+- **PostgreSQL Backend** - Robust relational database
+- **FIFO Inventory** - First-in-first-out batch management
+- **Audit Trails** - Complete transaction history
+- **Data Validation** - Input sanitization and error handling
 
-### Backend Not Reachable from Mobile
-1. Check if both devices are on same WiFi network
-2. Run `node get-ip.js` to verify IP address
-3. Update `frontend/.env` with correct IP
-4. Restart both servers
+## 🖥️ Frontend Features
 
-### Wrong IP Detected
-1. Check available IPs: `node get-ip.js`
-2. Manually update `frontend/.env`
-3. Restart frontend server
+### Main Modules
+- **Inventory Overview** - Dashboard with filtering and search
+- **Bill Scanner** - OCR interface with preview and processing
+- **Stock In Form** - Manual and assisted stock entry
+- **Stock Out Form** - Waste and usage tracking with photos
+- **OCR Test** - API testing and validation tools
 
-### Virtual Adapter Issues
-The system automatically filters out:
-- VirtualBox IPs (192.168.56.x)
-- VMware IPs
-- Docker IPs (172.x.x.x)
+### UI/UX Features
+- **Mobile-First Design** - Touch-optimized interface
+- **Real-time Updates** - Live data refresh without page reload
+- **Image Compression** - Automatic photo optimization
+- **Draft Management** - Auto-save and restore functionality
+- **Responsive Layout** - Works on all screen sizes
+
+## 🌐 Network & Deployment
+
+### Auto IP Detection
+- **Smart Network Discovery** - Automatically finds your IP address
+- **Mobile Access URLs** - Shows correct mobile connection details
+- **Virtual Adapter Filtering** - Ignores VirtualBox/VMware interfaces
+- **Cross-platform Support** - Windows, Mac, Linux compatible
+
+### Configuration
+- **Environment Variables** - Easy API URL configuration
+- **Database Flexibility** - Local PostgreSQL or cloud databases
+- **CORS Handling** - Proper cross-origin resource sharing
+- **Error Recovery** - Graceful fallbacks and error handling
 
 ## 📋 Available Scripts
 
-- `npm start` - Start both servers with auto IP detection
-- `npm run backend` - Start backend only
-- `npm run frontend` - Start frontend only
-- `npm run get-ip` - Show available IP addresses
-- `npm run update-ip` - Update frontend IP configuration
-- `npm run setup` - Setup database
-
-## 🔍 Network Debugging
-
 ```bash
-# Show all network interfaces
-node get-ip.js
-
-# Check API connection
-cd frontend
-npm run check-api
+npm start              # Start both servers with auto IP detection
+npm run backend        # Backend only
+npm run frontend       # Frontend only
+npm run get-ip         # Show network interfaces
+npm run setup          # Database setup
 ```
+
+## 🔧 System Requirements
+
+- **Node.js** 16+ 
+- **PostgreSQL** 12+
+- **Python** 3.8+ (for OCR)
+- **Google API Key** (for OCR)
 
 ## 📁 Project Structure
 
 ```
 ├── backend/           # Node.js API server
-├── frontend/          # React web app
-├── utils/            # Shared utilities
-├── scripts/          # Configuration scripts
-├── start.bat         # Windows startup script
-├── start-dev.js      # Node.js startup script
-└── get-ip.js         # IP detection utility
+│   ├── routes/        # API endpoints
+│   ├── models/        # Database models
+│   ├── services/      # Business logic
+│   └── utils/         # Helper functions
+├── frontend/          # React web application
+│   ├── components/    # UI components
+│   ├── services/      # API clients
+│   └── utils/         # Frontend utilities
+├── uploads/           # File storage
+└── scripts/           # Setup and utility scripts
 ```
 
-## 🎯 Features
+## 🚀 Getting Started
 
-- **OCR Receipt Scanning** with Google Gemini AI
-- **Real-time Inventory** tracking
-- **Mobile-First Design** with auto IP detection
-- **Batch Management** with FIFO system
-- **Auto Expiry Tracking** by category
-- **Cross-Platform** Windows/Mac/Linux support
+1. **Clone and Install**
+   ```bash
+   git clone <repository>
+   npm install
+   cd backend && npm install
+   cd ../frontend && npm install
+   ```
+
+2. **Setup Database**
+   ```bash
+   npm run setup
+   ```
+
+3. **Configure Environment**
+   ```bash
+   # backend/.env
+   DATABASE_URL=your_postgres_url
+   GOOGLE_API_KEY=your_google_api_key
+   ```
+
+4. **Start Application**
+   ```bash
+   npm start
+   ```
+
+5. **Access Application**
+   - Desktop: `http://localhost:3000`
+   - Mobile: Check console for IP address
+
+## 📱 Mobile Access
+
+The system automatically detects your network IP and provides mobile access URLs. Check the backend console for:
+```
+📱 Mobile access: http://192.168.1.100:3000
+🌐 API endpoint: http://192.168.1.100:5000
+```

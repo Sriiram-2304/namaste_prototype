@@ -4,6 +4,13 @@ import './Usage.css';
 
 const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
 
+// Default user - Raj Patel (Owner)
+const DEFAULT_USER = {
+    id: 1,
+    name: 'Raj Patel',
+    role: 'Owner'
+};
+
 // --- Data for the shift dropdown ---
 const shiftOptions = [
     { name: 'Morning Shift', time: '6:00 AM - 12:00 PM', startHour: 6, endHour: 12 },
@@ -164,7 +171,7 @@ const AddItemModal = ({ onClose, onAddItem, allItems, categories, activeCategory
                 </div>
                 <div className="modal-body">
                     <div className="search-bar">
-                        <FiSearch />
+                        <FiSearch className="search-icon" />
                         <input
                             type="text"
                             placeholder="Search dishes..."
@@ -424,6 +431,27 @@ const Usage = () => {
         }
     }, [selectedShift]);
 
+    // Auto-save draft whenever data changes (debounced)
+    useEffect(() => {
+        // Only auto-save if there's actual data to save
+        if (selectedItems.length > 0 || notes.trim()) {
+            const timeoutId = setTimeout(() => {
+                const draftData = {
+                    selectedItems,
+                    notes,
+                    selectedShift,
+                    savedAt: new Date().toISOString()
+                };
+
+                const draftKey = getDraftKey(selectedShift);
+                localStorage.setItem(draftKey, JSON.stringify(draftData));
+                console.log(`💾 Auto-saved draft for ${selectedShift.name}: ${selectedItems.length} items`);
+            }, 1000); // Debounce for 1 second
+
+            return () => clearTimeout(timeoutId);
+        }
+    }, [selectedItems, notes, selectedShift]);
+
     const totalEstimatedCost = useMemo(() => {
         return selectedItems.reduce((total, item) => total + (item.price * item.quantity), 0);
     }, [selectedItems]);
@@ -482,22 +510,7 @@ const Usage = () => {
         }
     };
 
-    // Draft functionality - shift-specific
-    const handleSaveDraft = () => {
-        const draftData = {
-            selectedItems,
-            notes,
-            selectedShift,
-            savedAt: new Date().toISOString()
-        };
-
-        const draftKey = getDraftKey(selectedShift);
-        localStorage.setItem(draftKey, JSON.stringify(draftData));
-
-        console.log(`💾 Saved draft for ${selectedShift.name}:`, draftData);
-        setSuccessMessage(`Draft saved for ${selectedShift.name}!`);
-        setShowSuccessModal(true);
-    };
+    // Draft functionality removed - now using automatic saving
 
     const handleSubmit = async () => {
         if (selectedItems.length === 0) {
@@ -522,10 +535,15 @@ const Usage = () => {
                     unit: item.unit || 'Servings'
                 })),
                 total_estimated_cost: totalEstimatedCost,
-                notes: notes || `Usage recorded via mobile app - ${new Date().toLocaleString()}`
+                notes: notes || `Usage recorded via mobile app - ${new Date().toLocaleString()}`,
+                recorded_by_user_id: DEFAULT_USER.id
             };
 
-            console.log('Submitting usage record:', usageData);
+            console.log('📤 Submitting usage record:', {
+                ...usageData,
+                itemCount: usageData.items.length,
+                user: DEFAULT_USER.name
+            });
 
             const response = await fetch(`${API_BASE_URL}/api/usage/record`, {
                 method: 'POST',
@@ -546,7 +564,7 @@ const Usage = () => {
             console.log('Usage record response:', result);
 
             if (response.ok && result.success) {
-                const successMsg = `Successfully recorded usage for ${selectedItems.length} items (${selectedShift.name}). Total estimated cost: ₹${totalEstimatedCost.toFixed(2)}`;
+                const successMsg = `✅ Successfully recorded usage for ${selectedItems.length} items (${selectedShift.name}). Total estimated cost: ₹${totalEstimatedCost.toFixed(2)}`;
                 setSuccessMessage(successMsg);
                 setShowSuccessModal(true);
 
@@ -554,10 +572,14 @@ const Usage = () => {
                 const draftKey = getDraftKey(selectedShift);
                 localStorage.removeItem(draftKey);
                 console.log(`🗑️ Cleared draft for ${selectedShift.name} after successful submission`);
+                console.log(`📊 Usage record saved to database with ID: ${result.data?.stock_out_id || 'N/A'}`);
 
                 // Reset form
                 setSelectedItems([]);
                 setNotes('');
+                
+                // Clear any existing errors
+                setError(null);
             } else {
                 throw new Error(result.error || result.details || `HTTP ${response.status}: Failed to record usage`);
             }
@@ -721,18 +743,11 @@ const Usage = () => {
 
                     <div className="form-actions">
                         <button
-                            className="draft-btn"
-                            onClick={handleSaveDraft}
-                            disabled={selectedItems.length === 0}
-                        >
-                            Save as Draft
-                        </button>
-                        <button
-                            className="submit-btn"
+                            className="submit-btn-full"
                             onClick={handleSubmit}
                             disabled={isSubmitting || selectedItems.length === 0}
                         >
-                            {isSubmitting ? 'Recording...' : 'Record Usage'}
+                            {isSubmitting ? 'Submitting...' : 'Submit'}
                         </button>
                     </div>
 
