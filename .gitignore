@@ -1,0 +1,15 @@
+# ========================
+# Node modules (frontend & backend)
+# ========================
+frontend/node_modules/
+backend/node_modules/
+node_modules/
+
+# ========================
+# Cache folders (frontend & backend)
+# ========================
+frontend/.cache/
+backend/.cache/
+.cache/
+
+

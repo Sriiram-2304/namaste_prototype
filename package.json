@@ -1,0 +1,17 @@
+{
+  "name": "inventory-management-system",
+  "version": "1.0.0",
+  "description": "OCR-powered inventory management system with auto IP detection",
+  "main": "start-dev.js",
+  "scripts": {
+    "start": "node start-dev.js",
+    "backend": "cd backend && npm start",
+    "frontend": "cd frontend && npm start",
+    "setup": "cd backend && npm run setup",
+    "get-ip": "node get-ip.js",
+    "update-ip": "node scripts/update-frontend-ip.js"
+  },
+  "keywords": ["inventory", "ocr", "management", "receipt", "scanner"],
+  "author": "Your Name",
+  "license": "MIT"
+}

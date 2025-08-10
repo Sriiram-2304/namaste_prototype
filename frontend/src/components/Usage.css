@@ -1,0 +1,661 @@
+.usage-page-container {
+    background-color: #f7f8fa;
+    padding: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.usage-form, .items-section, .notes-section, .action-buttons {
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+/* Date and Shift Input Styles */
+.date-input, .shift-select {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    background-color: #fff;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.input-icon {
+    font-size: 24px;
+    color: #555;
+    margin-right: 12px;
+}
+
+.input-text-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-text-wrapper label {
+    font-size: 12px;
+    color: #666;
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.input-text-wrapper span {
+    font-size: 16px;
+    font-weight: 500;
+    color: #000;
+}
+
+.shift-select {
+    justify-content: space-between;
+}
+
+.shift-details .shift-time {
+    color: #888;
+    font-weight: 400;
+    font-size: 14px;
+    margin-left: 8px;
+}
+
+.dropdown-icon {
+    font-size: 12px;
+    color: #333;
+}
+/* End of Date and Shift Styles */
+
+/* Styles for Shift Dropdown */
+.form-group.relative {
+    position: relative;
+}
+
+.shift-dropdown-options {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%; 
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    margin-top: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    overflow: hidden;
+}
+
+/* MODIFIED: Using Flexbox for alignment */
+.shift-option {
+    padding: 12px 15px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+}
+
+.shift-option:hover {
+    background-color: #f5f5f5;
+}
+
+/* NEW: This creates the fixed-width column for the shift name */
+.shift-option .shift-name {
+    display: inline-block;
+    min-width: 140px; /* Adjust this value to control spacing */
+}
+
+.shift-option .shift-time {
+    color: #888;
+    font-weight: 400;
+    font-size: 14px;
+}
+/* End of Shift Dropdown Styles */
+
+
+.total-cost-summary {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    font-weight: bold;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border-left: 4px solid #4caf50;
+}
+.add-more-items-btn {
+    width: 100%;
+    padding: 15px;
+    border: 2px dashed #e0e0e0;
+    border-radius: 12px;
+    background-color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #555;
+}
+.notes-section h3, .items-section h3 {
+    margin-bottom: 15px;
+    font-size: 18px;
+    font-weight: 600;
+}
+.notes-section textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 10px;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    resize: vertical;
+    background-color: #fff;
+}
+/* Form Actions */
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 1rem;
+}
+
+.form-actions button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    border: 1px solid;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+}
+
+.draft-btn {
+    color: #495057;
+    border-color: #dee2e6;
+    background-color: #FFFFFF;
+}
+
+.draft-btn:disabled {
+    background-color: #f8f9fa;
+    color: #6c757d;
+    cursor: not-allowed;
+}
+
+.submit-btn {
+    background-color: #000000;
+    border-color: #000000;
+    color: white;
+}
+
+.submit-btn:disabled {
+    background-color: #cccccc;
+    border-color: #cccccc;
+    cursor: not-allowed;
+}
+
+.submit-btn:hover:not(:disabled) {
+    background-color: #333333;
+}
+
+/* Staff Selection Styles */
+.reason-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #FFFFFF;
+    padding: 12px 16px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.09);
+    margin-bottom: 15px;
+}
+
+.form-label-main {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: #212529;
+    margin-bottom: 0;
+    text-align: left;
+}
+
+.change-reason-btn {
+    position: static;
+    font-family: 'Poppins', sans-serif;
+    background: none;
+    border: none;
+    color: #3498DB;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+/* Category Pills */
+.category-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.category-pills button {
+    background-color: #e9ecef;
+    color: #495057;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.category-pills button.active {
+    background-color: #212529;
+    color: white;
+}
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background: rgba(0,0,0,0.5); 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    z-index: 1000;
+    padding: 20px;
+    box-sizing: border-box;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: #FFFFFF; 
+    border-radius: 12px; 
+    padding: 24px; 
+    width: 100%; 
+    max-width: 400px;
+    max-height: 80vh;
+    overflow: hidden;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Success Modal Styles */
+.success-modal-box {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 350px;
+    width: 90%;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    animation: slideUp 0.3s ease;
+}
+
+.checkmark {
+    font-size: 48px;
+    margin-bottom: 15px;
+    display: inline-block;
+}
+
+.checkmark.green { 
+    color: #28a745; 
+    animation: bounce 0.5s ease;
+}
+
+.ok-btn {
+    margin-top: 20px;
+    padding: 10px 24px;
+    border: none;
+    background: #000000;
+    color: white;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.ok-btn:hover {
+    background: #333333;
+}
+
+.modal-list {
+    display: flex; 
+    flex-direction: column; 
+    gap: 8px;
+    flex: 1;
+    overflow: hidden;
+}
+
+.modal-list h3 {
+    text-align: center; 
+    margin: 0 0 20px 0; 
+    font-size: 18px;
+    font-weight: 600;
+    color: #212529;
+    flex-shrink: 0;
+}
+
+.modal-list > div {
+    max-height: 50vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-right: 4px;
+    margin-bottom: 16px;
+}
+
+.modal-list button {
+    background: #f8f9fa; 
+    border: 1px solid #dee2e6; 
+    border-radius: 8px;
+    padding: 14px 16px; 
+    text-align: left; 
+    cursor: pointer; 
+    transition: all 0.2s ease-in-out;
+    font-family: 'Poppins', sans-serif;
+    min-height: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.modal-list button:hover {
+    background-color: #e9ecef;
+    border-color: #adb5bd;
+}
+
+.modal-list button h4 {
+    margin: 0 0 4px 0; 
+    font-size: 15px;
+    font-weight: 600;
+    color: #212529;
+    line-height: 1.2;
+}
+
+.modal-list button p {
+    margin: 0; 
+    font-size: 12px; 
+    color: #6c757d;
+    line-height: 1.3;
+}
+
+.modal-list .cancel-btn {
+    background: #ffffff;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    text-align: center;
+    color: #333333;
+    font-weight: 600;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.2s ease;
+    margin-top: 0;
+    flex-shrink: 0;
+}
+
+.modal-list .cancel-btn:hover {
+    background-color: #f0f0f0;
+    border-color: #bbb;
+    color: #000000;
+}
+
+/* Search Input */
+.search-input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Animation Keyframes */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes bounce {
+    0%, 20%, 60%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    80% { transform: translateY(-5px); }
+}
+
+/* --- Usage Item Card Styles --- */
+.usage-item-card {
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.item-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.item-name {
+    font-weight: 600;
+    font-size: 16px;
+    margin: 0;
+    flex-grow: 1;
+}
+
+.remove-btn {
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: #888;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+}
+
+.card-bottom {
+    display: flex;
+    gap: 20px;
+    align-items: flex-end;
+    padding-left: 75px;
+}
+
+.quantity-control, .unit-control {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.quantity-control label, .unit-control label {
+    font-size: 12px;
+    color: #555;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* Final Quantity Selector Style */
+.selector {
+    display: flex;
+    align-items: center;
+}
+
+.selector > * {
+    height: 36px;
+    border: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin-left: -1px;
+}
+
+.selector > *:first-child {
+    border-radius: 6px 0 0 6px;
+    margin-left: 0;
+}
+
+.selector > *:last-child {
+    border-radius: 0 6px 6px 0;
+}
+
+.selector button {
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 400;
+    color: #333;
+    background-color: #f9f9fa;
+    width: 38px;
+    transition: background-color 0.2s;
+}
+
+.selector button:hover {
+    background-color: #f0f0f0;
+}
+
+.selector input {
+    width: 50px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #000;
+    background-color: #fff;
+    -moz-appearance: textfield;
+}
+
+.selector input:focus {
+    outline: 2px solid #007bff;
+    z-index: 1;
+}
+
+.selector input::-webkit-outer-spin-button,
+.selector input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.unit-selector {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 0 12px;
+    height: 36px;
+    min-width: 90px;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+.unit-selector span:first-child {
+    margin-right: 8px;
+}
+
+.unit-selector span:last-child {
+    font-size: 12px;
+    color: #555;
+}
+
+/* --- Add Item Modal Styles --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.usage-modal-content {
+    background-color: #fff;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 12px;
+    padding: 20px;
+}
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+.modal-content .search-bar {
+    position: relative;
+    margin-bottom: 20px;
+}
+.search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+}
+.modal-content .search-bar input {
+    width: 100%;
+    padding: 12px 12px 12px 40px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+.dishes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 15px;
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 5px;
+}
+.dish-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    text-align: center;
+    padding: 10px;
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+}
+.dish-card:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.dish-card img {
+    width: 100%;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 4px;
+}
