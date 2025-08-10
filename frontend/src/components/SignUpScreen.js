@@ -1,10 +1,73 @@
 import React, { useState } from 'react';
+import authService from '../services/authService';
 
 export default function SignUpScreen({ onBack, onSignUp }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState('');
+  const [messageType, setMessageType] = useState(''); // 'success' or 'error'
+
+  const handleSignUp = async () => {
+    // Clear previous messages
+    setMessage('');
+    setMessageType('');
+
+    // Basic validation
+    if (!name.trim() || !email.trim() || !password || !confirmPassword) {
+      setMessage('All fields are required');
+      setMessageType('error');
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      setMessage('Passwords do not match');
+      setMessageType('error');
+      return;
+    }
+
+    if (password.length < 8) {
+      setMessage('Password must be at least 8 characters long');
+      setMessageType('error');
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const userData = {
+        name: name.trim(),
+        email: email.trim().toLowerCase(),
+        password,
+        confirmPassword
+      };
+
+      const response = await authService.signup(userData);
+
+      if (response.success) {
+        setMessage('Registration successful! Please check your email and click the verification link to activate your account.');
+        setMessageType('success');
+        
+        // Clear form
+        setName('');
+        setEmail('');
+        setPassword('');
+        setConfirmPassword('');
+
+        // Call parent callback if provided
+        if (onSignUp) {
+          onSignUp(response);
+        }
+      }
+    } catch (error) {
+      setMessage(error.message || 'Registration failed. Please try again.');
+      setMessageType('error');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <>
@@ -46,11 +109,19 @@ export default function SignUpScreen({ onBack, onSignUp }) {
             <span className="caution">
               Caution: For personal devices only. Do not use on shared terminals.
             </span>
+            
+            {message && (
+              <div className={`message ${messageType}`}>
+                {message}
+              </div>
+            )}
+            
             <button
               className="signUpButton"
-              onClick={() => onSignUp({ name, email, password, confirmPassword })}
+              onClick={handleSignUp}
+              disabled={loading}
             >
-              Sign Up
+              {loading ? 'Creating Account...' : 'Sign Up'}
             </button>
             <button className="backText" onClick={onBack}>
               Already have an account? Sign In
@@ -148,6 +219,27 @@ export default function SignUpScreen({ onBack, onSignUp }) {
             text-align:left;
           }
 
+          .message {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            text-align: left;
+            line-height: 1.4;
+          }
+
+          .message.success {
+            background-color: rgba(46, 204, 113, 0.1);
+            border: 1px solid #2ecc71;
+            color: #27ae60;
+          }
+
+          .message.error {
+            background-color: rgba(231, 76, 60, 0.1);
+            border: 1px solid #e74c3c;
+            color: #c0392b;
+          }
+
           .signUpButton {
             background-color: #e74c3c;
             color: #fff;
@@ -159,10 +251,16 @@ export default function SignUpScreen({ onBack, onSignUp }) {
             margin-bottom: 8px;
             cursor: pointer;
             border: none;
+            transition: background-color 0.3s ease;
           }
 
-          .signUpButton:hover {
+          .signUpButton:hover:not(:disabled) {
             background-color: #c0392b;
+          }
+
+          .signUpButton:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
           }
 
           .backText {

@@ -35,7 +35,11 @@ function App() {
         {screen === 'signup' && (
           <SignUpScreen
             onBack={() => setScreen('login')}
-            onSignUp={(data) => alert('Sign up pressed (no backend): ' + JSON.stringify(data))}
+            onSignUp={(data) => {
+              // Signup successful, redirect to login
+              console.log('Signup successful:', data);
+              setScreen('login');
+            }}
           />
         )}
         {screen === 'forgot' && (

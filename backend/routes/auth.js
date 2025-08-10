@@ -1,5 +1,4 @@
 const express = require('express');
-const axios = require('axios');
 const nodemailer = require('nodemailer');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
@@ -14,8 +13,8 @@ let transporter = nodemailer.createTransport({
   port: 587,
   secure: false,
   auth: {
-    user: "invexis.test@gmail.com",
-    pass: "cuthkgxcoxfctuwe" // Make sure this is your Gmail App Password
+    user: "chowdaryvineelan@gmail.com",
+    pass: "hofqiafgrndodcsr" // Your Gmail App Password
   },
   tls: {
     rejectUnauthorized: false
@@ -39,20 +38,20 @@ testEmailConfig();
 async function sendVerificationEmail(toEmail, token, name) {
   console.log(`📧 Sending verification email to: ${toEmail}`);
 
-  const verifyUrl = `${process.env.FRONTEND_URL || 'https://page-test.edgeone.app'}/api/auth/verify-email?token=${token}`;
+  const verifyUrl = `${process.env.VERIFICATION_PAGE_URL}?token=${token}`;
 
   const html = `
     <!DOCTYPE html>
     <html>
     <head>
         <meta charset="utf-8">
-        <title>Email Verification</title>
+        <title>Email Verification - INVEXIS</title>
     </head>
     <body style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
         <div style="background-color: #f8f9fa; padding: 30px; border-radius: 8px;">
-            <h2 style="color: #007bff; text-align: center;">Welcome to Our Platform!</h2>
+            <h2 style="color: #007bff; text-align: center;">🛒 Welcome to INVEXIS!</h2>
             <p>Hello <strong>${name}</strong>,</p>
-            <p>Thank you for signing up! To complete your registration and activate your account, please click the button below to verify your email address:</p>
+            <p>Thank you for signing up for INVEXIS! To complete your registration and activate your account, please click the button below to verify your email address:</p>
             
             <div style="text-align: center; margin: 30px 0;">
                 <a href="${verifyUrl}" 
@@ -86,9 +85,9 @@ async function sendVerificationEmail(toEmail, token, name) {
   `;
 
   const mailOptions = {
-    from: `"Your App" <chowdaryvineelan@gmail.com>`,
+    from: `"INVEXIS" <chowdaryvineelan@gmail.com>`,
     to: toEmail,
-    subject: '🔐 Please Verify Your Email Address',
+    subject: '🔐 Please Verify Your Email Address - INVEXIS',
     html,
     text: `Hello ${name},\n\nPlease verify your email by visiting: ${verifyUrl}\n\nThis link expires in 24 hours.`
   };
@@ -281,149 +280,6 @@ router.post('/signup', async (req, res) => {
   }
 });
 
-// GET /api/auth/verify-email?token=...
-router.get('/verify-email', async (req, res) => {
-  const { token } = req.query;
-
-  if (!token) {
-    return res.status(400).send(`
-      <html>
-        <body style="font-family: Arial, sans-serif; text-align: center; padding: 50px;">
-          <h2 style="color: #dc3545;">❌ Verification Failed</h2>
-          <p>No verification token provided.</p>
-          <a href="${process.env.FRONTEND_URL || 'https://page-test.edgeone.app'}/login" 
-             style="background-color: #007bff; color: white; padding: 12px 24px; text-decoration: none; border-radius: 4px;">
-            Go to Login
-          </a>
-        </body>
-      </html>
-    `);
-  }
-
-  const client = await pool.connect();
-
-  try {
-    await client.query('BEGIN');
-
-    // Verify token
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    const { userId, email, type } = decoded;
-
-    if (type !== 'email_verification') {
-      throw new Error('Invalid token type');
-    }
-
-    console.log(`🔍 Verifying email for user ${userId}: ${email}`);
-
-    // Check if user exists and is not already active
-    const userCheck = await client.query(
-      'SELECT user_id, name, email, is_active FROM Users WHERE user_id = $1 AND LOWER(email) = $2',
-      [userId, email.toLowerCase()]
-    );
-
-    if (userCheck.rows.length === 0) {
-      return res.status(400).send(`
-        <html>
-          <body style="font-family: Arial, sans-serif; text-align: center; padding: 50px;">
-            <h2 style="color: #dc3545;">❌ Verification Failed</h2>
-            <p>Invalid verification token or user not found.</p>
-            <a href="${process.env.FRONTEND_URL || 'https://page-test.edgeone.app'}/signup" 
-               style="background-color: #28a745; color: white; padding: 12px 24px; text-decoration: none; border-radius: 4px;">
-              Sign Up Again
-            </a>
-          </body>
-        </html>
-      `);
-    }
-
-    const user = userCheck.rows[0];
-
-    if (user.is_active) {
-      return res.status(200).send(`
-        <html>
-          <body style="font-family: Arial, sans-serif; text-align: center; padding: 50px;">
-            <h2 style="color: #ffc107;">⚠️ Already Verified</h2>
-            <p>Your email address has already been verified.</p>
-            <a href="${process.env.FRONTEND_URL || 'https://page-test.edgeone.app'}/login" 
-               style="background-color: #007bff; color: white; padding: 12px 24px; text-decoration: none; border-radius: 4px;">
-              Continue to Login
-            </a>
-          </body>
-        </html>
-      `);
-    }
-
-    // Activate the user account
-    const updateResult = await client.query(
-      `UPDATE Users 
-       SET is_active = true, 
-           updated_at = NOW(),
-           last_active_at = NOW()
-       WHERE user_id = $1 AND LOWER(email) = $2
-       RETURNING user_id, name, email`,
-      [userId, email.toLowerCase()]
-    );
-
-    if (updateResult.rows.length === 0) {
-      throw new Error('Failed to activate user account');
-    }
-
-    await client.query('COMMIT');
-
-    console.log('✅ Email verified successfully for user:', updateResult.rows[0]);
-
-    // Success page
-    return res.status(200).send(`
-      <html>
-        <body style="font-family: Arial, sans-serif; text-align: center; padding: 50px; background-color: #f8f9fa;">
-          <div style="max-width: 500px; margin: 0 auto; background: white; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
-            <h2 style="color: #28a745; margin-bottom: 20px;">✅ Email Verified Successfully!</h2>
-            <p style="color: #666; margin-bottom: 30px;">
-              Welcome <strong>${user.name}</strong>! Your account has been activated and you can now sign in.
-            </p>
-            <a href="${process.env.FRONTEND_URL || 'https://page-test.edgeone.app'}/login" 
-               style="background-color: #007bff; 
-                      color: white; 
-                      padding: 15px 30px; 
-                      text-decoration: none; 
-                      border-radius: 5px; 
-                      display: inline-block;
-                      font-weight: bold;">
-              Continue to Login 🚀
-            </a>
-          </div>
-        </body>
-      </html>
-    `);
-
-  } catch (error) {
-    await client.query('ROLLBACK');
-    console.error('❌ Email verification error:', error);
-
-    return res.status(400).send(`
-      <html>
-        <body style="font-family: Arial, sans-serif; text-align: center; padding: 50px;">
-          <h2 style="color: #dc3545;">❌ Verification Failed</h2>
-          <p>The verification link is invalid or has expired.</p>
-          <div style="margin-top: 30px;">
-            <a href="${process.env.FRONTEND_URL || 'https://page-test.edgeone.app'}/signup" 
-               style="background-color: #28a745; color: white; padding: 12px 24px; text-decoration: none; border-radius: 4px; margin: 0 10px;">
-              Sign Up Again
-            </a>
-            <a href="${process.env.FRONTEND_URL || 'https://page-test.edgeone.app'}/resend-verification" 
-               style="background-color: #ffc107; color: black; padding: 12px 24px; text-decoration: none; border-radius: 4px; margin: 0 10px;">
-              Resend Verification
-            </a>
-          </div>
-        </body>
-      </html>
-    `);
-
-  } finally {
-    client.release();
-  }
-});
-
 // POST /api/auth/signin
 router.post('/signin', async (req, res) => {
   try {
@@ -531,60 +387,108 @@ router.post('/signin', async (req, res) => {
   }
 });
 
-// POST /api/auth/resend-verification
-router.post('/resend-verification', async (req, res) => {
-  try {
-    const { email } = req.body;
+// POST /api/auth/verify-token (API endpoint for your hosted HTML page to call)
+router.post('/verify-token', async (req, res) => {
+  const client = await pool.connect();
 
-    if (!email) {
-      return res.status(400).json({ error: 'Email is required' });
+  try {
+    await client.query('BEGIN');
+
+    const { token } = req.body;
+
+    if (!token) {
+      return res.status(400).json({
+        success: false,
+        error: 'No verification token provided'
+      });
     }
 
-    const normalizedEmail = email.toLowerCase().trim();
+    // Verify token
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const { userId, email, type } = decoded;
 
-    // Find unverified user
-    const userResult = await pool.query(
-      'SELECT user_id, name, email, is_active FROM Users WHERE LOWER(email) = $1',
-      [normalizedEmail]
+    if (type !== 'email_verification') {
+      return res.status(400).json({
+        success: false,
+        error: 'Invalid token type'
+      });
+    }
+
+    console.log(`🔍 Verifying email for user ${userId}: ${email}`);
+
+    // Check if user exists and is not already active
+    const userCheck = await client.query(
+      'SELECT user_id, name, email, is_active FROM Users WHERE user_id = $1 AND LOWER(email) = $2',
+      [userId, email.toLowerCase()]
     );
 
-    if (userResult.rows.length === 0) {
-      return res.status(404).json({ error: 'User not found' });
+    if (userCheck.rows.length === 0) {
+      return res.status(404).json({
+        success: false,
+        error: 'User not found'
+      });
     }
 
-    const user = userResult.rows[0];
+    const user = userCheck.rows[0];
 
     if (user.is_active) {
-      return res.status(400).json({ error: 'Email is already verified' });
+      return res.status(200).json({
+        success: true,
+        already_verified: true,
+        message: 'Email address has already been verified',
+        user: {
+          name: user.name,
+          email: user.email
+        }
+      });
     }
 
-    // Create new verification token
-    const tokenPayload = {
-      userId: user.user_id,
-      email: normalizedEmail,
-      type: 'email_verification',
-      timestamp: Date.now()
-    };
-
-    const verificationToken = jwt.sign(
-      tokenPayload,
-      process.env.JWT_SECRET,
-      { expiresIn: '24h' }
+    // Activate the user account
+    const updateResult = await client.query(
+      `UPDATE Users 
+       SET is_active = true, 
+           updated_at = NOW(),
+           last_active_at = NOW()
+       WHERE user_id = $1 AND LOWER(email) = $2
+       RETURNING user_id, name, email`,
+      [userId, email.toLowerCase()]
     );
 
-    // Send verification email
-    await sendVerificationEmail(normalizedEmail, verificationToken, user.name);
+    if (updateResult.rows.length === 0) {
+      throw new Error('Failed to activate user account');
+    }
+
+    await client.query('COMMIT');
+
+    console.log('✅ Email verified successfully for user:', updateResult.rows[0]);
 
     return res.status(200).json({
       success: true,
-      message: 'Verification email sent successfully. Please check your inbox.'
+      message: 'Email verified successfully! Your account is now active.',
+      user: {
+        name: updateResult.rows[0].name,
+        email: updateResult.rows[0].email
+      }
     });
 
   } catch (error) {
-    console.error('❌ Resend verification error:', error);
+    await client.query('ROLLBACK');
+    console.error('❌ Email verification error:', error);
+
+    if (error.name === 'JsonWebTokenError' || error.name === 'TokenExpiredError') {
+      return res.status(400).json({
+        success: false,
+        error: 'Invalid or expired verification token'
+      });
+    }
+
     return res.status(500).json({
-      error: 'Failed to send verification email. Please try again later.'
+      success: false,
+      error: 'Server error during verification'
     });
+
+  } finally {
+    client.release();
   }
 });
 
@@ -622,7 +526,7 @@ router.get('/test-email', async (req, res) => {
     const testEmail = req.query.email || 'test@example.com';
 
     await transporter.sendMail({
-      from: '"Test" <chowdaryvineelan@gmail.com>',
+      from: '"INVEXIS Test" <chowdaryvineelan@gmail.com>',
       to: testEmail,
       subject: 'Test Email - ' + new Date().toISOString(),
       html: '<h2>✅ Email configuration is working!</h2><p>This is a test email sent at ' + new Date().toISOString() + '</p>'

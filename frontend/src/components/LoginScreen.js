@@ -1,12 +1,52 @@
 import React, { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
+import authService from '../services/authService';
 
 export default function LoginScreen({ onLogin, onForgotPassword, onSignUp }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
+
+  const handleLogin = async () => {
+    // Clear previous error
+    setErrorMessage('');
+
+    // Basic validation
+    if (!email.trim() || !password) {
+      setErrorMessage('Email and password are required');
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const credentials = {
+        email: email.trim().toLowerCase(),
+        password
+      };
+
+      const response = await authService.signin(credentials);
+
+      if (response.success) {
+        // Call parent callback with user data
+        if (onLogin) {
+          onLogin(response.user);
+        }
+      }
+    } catch (error) {
+      if (error.message.includes('verify your email')) {
+        setErrorMessage('Please verify your email address before signing in. Check your inbox for the verification link.');
+      } else {
+        setErrorMessage(error.message || 'Sign in failed. Please try again.');
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <>
@@ -52,9 +92,17 @@ export default function LoginScreen({ onLogin, onForgotPassword, onSignUp }) {
             <span className="caution">
               Caution: For personal devices only. Do not use on shared terminals.
             </span>
-            {/* <span className="errorText">Incorrect email or password. Please try again.</span> */}
-            <button className="signInButton" onClick={onLogin}>
-              Sign In
+            
+            {errorMessage && (
+              <span className="errorText">{errorMessage}</span>
+            )}
+            
+            <button 
+              className="signInButton" 
+              onClick={handleLogin}
+              disabled={loading}
+            >
+              {loading ? 'Signing In...' : 'Sign In'}
             </button>
             <button className="forgotText" onClick={onForgotPassword}>
               Forgot password?
@@ -241,9 +289,14 @@ export default function LoginScreen({ onLogin, onForgotPassword, onSignUp }) {
             cursor: pointer;
             border: none;
             width: 100%;
+            transition: background-color 0.3s ease;
           }
-          .signInButton:hover {
+          .signInButton:hover:not(:disabled) {
             background-color: #333;
+          }
+          .signInButton:disabled {
+            background-color: #666;
+            cursor: not-allowed;
           }
           .forgotText {
             color: #222;

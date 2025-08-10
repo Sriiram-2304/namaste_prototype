@@ -12,6 +12,7 @@ const wastageRoutes = require('./routes/wastage');
 const usersRoutes = require('./routes/users');
 const healthRoutes = require('./routes/health');
 const usageRoutes = require('./routes/usage');
+const authRoutes = require('./routes/auth');
 const { testConnection } = require('./config/database');
 
 const app = express();
@@ -90,6 +91,7 @@ app.use('/api/wastage', wastageRoutes);
 app.use('/api/users', usersRoutes);
 app.use('/api/health', healthRoutes);
 app.use('/api/usage', usageRoutes);
+app.use('/api/auth', authRoutes);
 
 // Health check endpoint
 app.get('/api/health', async (req, res) => {
