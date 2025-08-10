@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
-import { FiPlus, FiCalendar, FiSearch, FiUser, FiX } from 'react-icons/fi';
+import { FiPlus, FiCalendar, FiSearch, FiX } from 'react-icons/fi';
 import './Usage.css';
 
 const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
@@ -272,12 +272,8 @@ const Usage = () => {
     const [selectedShift, setSelectedShift] = useState(getCurrentShift()); // Auto-select current shift
     const [isShiftDropdownOpen, setShiftDropdownOpen] = useState(false);
     const [activeCategory, setActiveCategory] = useState('All');
-    const [recordedBy, setRecordedBy] = useState(null);
-    const [isStaffModalOpen, setStaffModalOpen] = useState(false);
-
     // API Data State
     const [menuItems, setMenuItems] = useState([]);
-    const [staffMembers, setStaffMembers] = useState([]);
     const [categories, setCategories] = useState(['All']);
 
     // Loading and Error State
@@ -366,14 +362,7 @@ const Usage = () => {
                 console.error('❌ Menu items failed:', error);
             }
 
-            // Load staff members
-            try {
-                console.log('📡 Fetching staff members...');
-                await fetchData('/api/users/staff', setStaffMembers, 'Failed to load staff members');
-                console.log('✅ Staff members loaded');
-            } catch (error) {
-                console.error('❌ Staff members failed:', error);
-            }
+
 
             console.log('✅ Data loading completed');
             setIsLoading(false);
@@ -410,14 +399,12 @@ const Usage = () => {
                 console.log(`📋 Found and loading draft for ${selectedShift.name}:`, {
                     items: draftData.selectedItems?.length || 0,
                     notes: draftData.notes ? 'Yes' : 'No',
-                    recordedBy: draftData.recordedBy?.name || 'None',
                     savedAt: draftData.savedAt
                 });
 
                 // Auto-load draft data immediately (no confirmation needed)
                 setSelectedItems(draftData.selectedItems || []);
                 setNotes(draftData.notes || '');
-                if (draftData.recordedBy) setRecordedBy(draftData.recordedBy);
 
                 // Show brief success message
                 if (draftData.selectedItems?.length > 0) {
@@ -434,7 +421,6 @@ const Usage = () => {
             console.log(`📝 No draft found for ${selectedShift.name}, clearing form`);
             setSelectedItems([]);
             setNotes('');
-            // Don't clear recordedBy as it should persist across shifts
         }
     }, [selectedShift]);
 
@@ -472,7 +458,6 @@ const Usage = () => {
             const currentDraftData = {
                 selectedItems,
                 notes,
-                recordedBy,
                 selectedShift,
                 savedAt: new Date().toISOString()
             };
@@ -502,7 +487,6 @@ const Usage = () => {
         const draftData = {
             selectedItems,
             notes,
-            recordedBy,
             selectedShift,
             savedAt: new Date().toISOString()
         };
@@ -521,10 +505,7 @@ const Usage = () => {
             return;
         }
 
-        if (!recordedBy) {
-            setError('Please select a staff member who recorded this usage.');
-            return;
-        }
+
 
         setIsSubmitting(true);
         setError(null);
@@ -541,8 +522,7 @@ const Usage = () => {
                     unit: item.unit || 'Servings'
                 })),
                 total_estimated_cost: totalEstimatedCost,
-                notes: notes || `Usage recorded via mobile app - ${new Date().toLocaleString()}`,
-                recorded_by_user_id: recordedBy.id
+                notes: notes || `Usage recorded via mobile app - ${new Date().toLocaleString()}`
             };
 
             console.log('Submitting usage record:', usageData);
@@ -602,7 +582,7 @@ const Usage = () => {
             {/* Loading State */}
             {isLoading && (
                 <div style={{ textAlign: 'center', padding: '20px' }}>
-                    <p>Loading menu items and staff data...</p>
+                    <p>Loading menu items...</p>
                 </div>
             )}
 
@@ -634,31 +614,7 @@ const Usage = () => {
                         />
                     )}
 
-                    {/* Staff Selection Modal */}
-                    {isStaffModalOpen && (
-                        <Modal onClose={() => setStaffModalOpen(false)}>
-                            <div className="modal-list">
-                                <h3>Select Staff Member</h3>
-                                <div>
-                                    {staffMembers.map(s => (
-                                        <button
-                                            key={s.id}
-                                            onClick={() => {
-                                                setRecordedBy(s);
-                                                setStaffModalOpen(false);
-                                            }}
-                                        >
-                                            <h4>{s.name}</h4>
-                                            <p>{s.role}</p>
-                                        </button>
-                                    ))}
-                                </div>
-                                <button className="cancel-btn" onClick={() => setStaffModalOpen(false)}>
-                                    Cancel
-                                </button>
-                            </div>
-                        </Modal>
-                    )}
+
 
                     <div className="usage-form">
                         <div className="form-group">
@@ -688,17 +644,6 @@ const Usage = () => {
                                                 📋 Draft
                                             </span>
                                         )}
-                                        {/* Show current shift indicator */}
-                                        {selectedShift.name === getCurrentShift().name && (
-                                            <span style={{
-                                                marginLeft: '8px',
-                                                fontSize: '12px',
-                                                color: '#007bff',
-                                                fontWeight: 'bold'
-                                            }}>
-                                                🕐 Current
-                                            </span>
-                                        )}
                                     </span>
                                 </div>
                                 <span className="dropdown-icon">▼</span>
@@ -725,16 +670,6 @@ const Usage = () => {
                                                             📋 {draftData?.selectedItems?.length || 0} items
                                                         </span>
                                                     )}
-                                                    {isCurrentShift && (
-                                                        <span style={{
-                                                            marginLeft: '8px',
-                                                            fontSize: '11px',
-                                                            color: '#007bff',
-                                                            fontWeight: 'bold'
-                                                        }}>
-                                                            🕐 Current
-                                                        </span>
-                                                    )}
                                                 </span>
                                                 <span className="shift-time">{option.time}</span>
                                             </div>
@@ -744,19 +679,7 @@ const Usage = () => {
                             )}
                         </div>
 
-                        {/* Staff Selection */}
-                        <div className="form-group reason-group">
-                            <label className="form-label-main">
-                                Recorded by: {recordedBy?.name || 'Select staff member'}
-                            </label>
-                            <button
-                                className="change-reason-btn"
-                                onClick={() => setStaffModalOpen(true)}
-                            >
-                                <FiUser style={{ marginRight: '4px' }} />
-                                Change
-                            </button>
-                        </div>
+
                     </div>
 
                     <div className="items-section">
@@ -807,7 +730,7 @@ const Usage = () => {
                         <button
                             className="submit-btn"
                             onClick={handleSubmit}
-                            disabled={isSubmitting || selectedItems.length === 0 || !recordedBy}
+                            disabled={isSubmitting || selectedItems.length === 0}
                         >
                             {isSubmitting ? 'Recording...' : 'Record Usage'}
                         </button>

@@ -54,11 +54,19 @@
     justify-content: space-between;
 }
 
+.shift-details {
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+
 .shift-details .shift-time {
     color: #888;
     font-weight: 400;
     font-size: 14px;
-    margin-left: 8px;
+    margin-left: 12px;
+    padding-left: 12px;
+    border-left: 1px solid #e0e0e0;
 }
 
 .dropdown-icon {
@@ -88,12 +96,13 @@
 
 /* MODIFIED: Using Flexbox for alignment */
 .shift-option {
-    padding: 12px 15px;
+    padding: 16px 20px;
     cursor: pointer;
     font-size: 16px;
     font-weight: 500;
     display: flex;
     align-items: center;
+    justify-content: space-between;
 }
 
 .shift-option:hover {
@@ -102,14 +111,18 @@
 
 /* NEW: This creates the fixed-width column for the shift name */
 .shift-option .shift-name {
-    display: inline-block;
-    min-width: 140px; /* Adjust this value to control spacing */
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 160px; /* Increased for better spacing */
 }
 
 .shift-option .shift-time {
     color: #888;
     font-weight: 400;
     font-size: 14px;
+    margin-left: auto;
+    padding-left: 20px;
 }
 /* End of Shift Dropdown Styles */
 

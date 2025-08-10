@@ -379,7 +379,7 @@ const StockOutForm = () => {
         if (activeCategory === 'Raw Items') {
             items = rawItems;
         } else if (activeCategory === 'All') {
-            items = [...menuItems, ...rawItems];
+            items = menuItems; // Only show menu items, exclude raw items
         } else {
             items = menuItems.filter(item => item.category === activeCategory);
         }
