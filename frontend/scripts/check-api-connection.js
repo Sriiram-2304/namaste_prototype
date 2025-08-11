@@ -5,7 +5,7 @@ const { URL } = require('url');
 function checkApiConnection(apiUrl) {
   return new Promise((resolve) => {
     try {
-      const url = new URL(apiUrl + '/api/health');
+      const url = new URL(apiUrl + '/health');
       const client = url.protocol === 'https:' ? https : http;
       
       const req = client.get(url, { timeout: 3000 }, (res) => {

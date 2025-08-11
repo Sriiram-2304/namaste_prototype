@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import './App.css';
-import ConnectionStatus from './components/ConnectionStatus';
+import ConnectionIndicator from './components/ConnectionIndicator';
 import MapStep1 from './components/map';
 import KitchenUnitsStep from './components/map1';
 import SupplierConversions from './components/map2';
@@ -16,25 +16,24 @@ function App() {
 
   return (
     <div className="App">
-      <ConnectionStatus>
-        <main className="app-main">
-          {currentStep === 'map' && (
-            <MapStep1 goTo={goTo} />
-          )}
-          {currentStep === 'map1' && (
-            <KitchenUnitsStep goTo={goTo} />
-          )}
-          {currentStep === 'map2' && (
-            <SupplierConversions goTo={goTo} />
-          )}
-          {currentStep === 'map3' && (
-            <UnitMappingComplete goTo={goTo} />
-          )}
-          {currentStep === 'dashboard' && (
-            <RecipeListScreen goTo={goTo} />
-          )}
-        </main>
-      </ConnectionStatus>
+      <ConnectionIndicator />
+      <main className="app-main">
+        {currentStep === 'map' && (
+          <MapStep1 goTo={goTo} />
+        )}
+        {currentStep === 'map1' && (
+          <KitchenUnitsStep goTo={goTo} />
+        )}
+        {currentStep === 'map2' && (
+          <SupplierConversions goTo={goTo} />
+        )}
+        {currentStep === 'map3' && (
+          <UnitMappingComplete goTo={goTo} />
+        )}
+        {currentStep === 'dashboard' && (
+          <RecipeListScreen goTo={goTo} />
+        )}
+      </main>
     </div>
   );
 }

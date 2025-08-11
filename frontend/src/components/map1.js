@@ -51,6 +51,15 @@ const KitchenUnitsStep = ({ goTo }) => {
     try {
       setSaving(true);
       setError(null);
+      
+      // Test connection first
+      const isConnected = await SimpleUnitService.testConnection();
+      if (!isConnected) {
+        setError('Backend server not available. Please start the backend server.');
+        setSaving(false);
+        return;
+      }
+      
       const businessId = SimpleUnitService.getBusinessId();
       await SimpleUnitService.saveKitchenUnits(businessId, units);
       console.log('Kitchen units saved successfully');

@@ -152,8 +152,8 @@ class SimpleUnitService {
   // Test backend connection
   static async testConnection() {
     try {
-      console.log('🔄 Testing backend connection...');
-      const response = await fetch(`${API_BASE_URL.replace('/api', '')}/api/health`, {
+      console.log('🔄 Testing connection to backend server...');
+      const response = await fetch(`${API_BASE_URL}/health`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
