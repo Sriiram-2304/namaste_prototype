@@ -13,6 +13,7 @@ const usersRoutes = require('./routes/users');
 const healthRoutes = require('./routes/health');
 const usageRoutes = require('./routes/usage');
 const authRoutes = require('./routes/auth');
+const unitMappingRoutes = require('./routes/unitMapping');
 const { testConnection } = require('./config/database');
 
 const app = express();
@@ -20,29 +21,12 @@ const PORT = process.env.PORT || 5000;
 
 // Middleware
 app.use(helmet());
-// Enhanced CORS configuration for mobile access
+// Simple CORS configuration for localhost only
 const corsOptions = {
-  origin: function (origin, callback) {
-    // Allow requests with no origin (mobile apps, curl, etc.)
-    if (!origin) return callback(null, true);
-
-    // Allow localhost and local network IPs
-    const allowedOrigins = [
-      'http://localhost:3000',
-      'http://127.0.0.1:3000',
-      process.env.FRONTEND_URL
-    ];
-
-    // Allow any local network IP (192.168.x.x, 10.x.x.x, etc.)
-    const localNetworkRegex = /^https?:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+):\d+$/;
-
-    if (allowedOrigins.includes(origin) || localNetworkRegex.test(origin)) {
-      callback(null, true);
-    } else {
-      console.log('CORS blocked origin:', origin);
-      callback(null, true); // Allow all origins in development
-    }
-  },
+  origin: [
+    'http://localhost:3000',
+    'http://127.0.0.1:3000'
+  ],
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'Cache-Control']
@@ -92,6 +76,7 @@ app.use('/api/users', usersRoutes);
 app.use('/api/health', healthRoutes);
 app.use('/api/usage', usageRoutes);
 app.use('/api/auth', authRoutes);
+app.use('/api/unit-mapping', unitMappingRoutes);
 
 // Health check endpoint
 app.get('/api/health', async (req, res) => {
@@ -178,34 +163,11 @@ const startServer = async () => {
     await testConnection();
     console.log('✅ Database connection established');
 
-    // Auto-update frontend .env with current IP
-    const { updateFrontendEnv } = require('../scripts/update-frontend-ip');
-    updateFrontendEnv();
-
-    app.listen(PORT, '0.0.0.0', () => {
-      console.log(`🚀 Server running on http://0.0.0.0:${PORT}`);
+    app.listen(PORT, 'localhost', () => {
+      console.log(`🚀 Server running on http://localhost:${PORT}`);
       console.log(`📊 Environment: ${process.env.NODE_ENV || 'development'}`);
-
-      // Show connection info
-      console.log(`🌐 Frontend configured for: http://localhost:${PORT}`);
-      console.log(`📱 For mobile access, update frontend/.env to use your computer's IP`);
-      
-      // Get local IP address for mobile access (informational only)
-      const { getBestNetworkIP, getAllNetworkIPs } = require('../utils/networkUtils');
-      const localIP = getBestNetworkIP();
-      const allIPs = getAllNetworkIPs();
-
-      if (localIP) {
-        console.log(`💡 Your computer's IP: ${localIP} (for mobile testing)`);
-
-        // Show all available IPs for debugging
-        if (allIPs.length > 1) {
-          console.log(`🔍 Available network interfaces:`);
-          allIPs.forEach(ip => console.log(`   ${ip.name}: ${ip.address}`));
-        }
-      } else {
-        console.log('⚠️ No network interface found for mobile access');
-      }
+      console.log(`🌐 API available at: http://localhost:${PORT}/api`);
+      console.log(`💚 Frontend should connect to: http://localhost:${PORT}/api`);
     });
   } catch (error) {
     console.error('❌ Failed to start server:', error);

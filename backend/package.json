@@ -7,8 +7,7 @@
     "start": "node server.js",
     "dev": "nodemon server.js",
     "setup": "node DBsetup.js",
-    "seed": "node seeddata.js",
-    "update-ip": "node scripts/update-frontend-ip.js"
+    "seed": "node seeddata.js"
   },
   "dependencies": {
     "axios": "^1.11.0",

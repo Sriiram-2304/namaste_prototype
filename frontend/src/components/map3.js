@@ -1,7 +1,33 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import UnitMappingService from '../services/unitMappingService';
 
 const UnitMappingComplete = ({ goTo }) => {
+  const [completing, setCompleting] = useState(false);
+  const [completed, setCompleted] = useState(false);
+  const [error, setError] = useState(null);
   const canvasRef = useRef(null);
+
+  // Complete the setup when component mounts
+  useEffect(() => {
+    completeSetup();
+  }, []);
+
+  const completeSetup = async () => {
+    try {
+      setCompleting(true);
+      setError(null);
+      const businessId = UnitMappingService.getBusinessId();
+      const result = await UnitMappingService.completeSetup(businessId);
+      console.log('Setup completed:', result);
+      setCompleted(true);
+    } catch (error) {
+      console.error('Failed to complete setup:', error);
+      setError('Failed to complete setup. You can still proceed to the dashboard.');
+      setCompleted(true); // Allow proceeding even if completion fails
+    } finally {
+      setCompleting(false);
+    }
+  };
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -119,33 +145,55 @@ const UnitMappingComplete = ({ goTo }) => {
           maxWidth: '400px',
           width: '100%',
         }}>
-          <div style={{ fontSize: '40px', color: 'green', marginBottom: '20px' }}>✅</div>
-          <h3 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '10px' }}>
-            You're All Set!
-          </h3>
-          <p style={{ fontSize: '14px', color: '#555', marginBottom: '20px' }}>
-            Your unique unit mappings have been saved. Invexis will now use these to keep your inventory, recipes, and costs perfectly accurate.
-          </p>
+          {completing ? (
+            <>
+              <div style={{ fontSize: '40px', color: '#666', marginBottom: '20px' }}>⏳</div>
+              <h3 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '10px' }}>
+                Completing Setup...
+              </h3>
+              <p style={{ fontSize: '14px', color: '#555', marginBottom: '20px' }}>
+                We're finalizing your unit mappings and preparing your system.
+              </p>
+            </>
+          ) : (
+            <>
+              <div style={{ fontSize: '40px', color: error ? '#ff9800' : 'green', marginBottom: '20px' }}>
+                {error ? '⚠️' : '✅'}
+              </div>
+              <h3 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '10px' }}>
+                {error ? 'Setup Complete!' : 'You\'re All Set!'}
+              </h3>
+              <p style={{ fontSize: '14px', color: '#555', marginBottom: '20px' }}>
+                {error ? (
+                  <>
+                    Your unit mappings have been configured. {error}
+                  </>
+                ) : (
+                  'Your unique unit mappings have been saved. Invexis will now use these to keep your inventory, recipes, and costs perfectly accurate.'
+                )}
+              </p>
 
-          <button
-            style={{
-              width: '100%',
-              padding: '12px',
-              backgroundColor: 'black',
-              color: 'white',
-              fontWeight: 'bold',
-              border: 'none',
-              borderRadius: '10px',
-              fontSize: '16px',
-              cursor: 'pointer',
-              transition: 'background 0.3s, transform 0.2s',
-            }}
-            onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.03)'}
-            onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1.0)'}
-            onClick={() => goTo('dashboard')}
-          >
-            Go to Dashboard
-          </button>
+              <button
+                style={{
+                  width: '100%',
+                  padding: '12px',
+                  backgroundColor: 'black',
+                  color: 'white',
+                  fontWeight: 'bold',
+                  border: 'none',
+                  borderRadius: '10px',
+                  fontSize: '16px',
+                  cursor: 'pointer',
+                  transition: 'background 0.3s, transform 0.2s',
+                }}
+                onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.03)'}
+                onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1.0)'}
+                onClick={() => goTo('dashboard')}
+              >
+                Go to Dashboard
+              </button>
+            </>
+          )}
         </div>
       </div>
     </div>

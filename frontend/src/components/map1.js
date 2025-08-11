@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import SimpleUnitService from '../services/simpleUnitService';
 
 const unitOptions = ['ml', 'gm'];
 
@@ -9,6 +10,58 @@ const KitchenUnitsStep = ({ goTo }) => {
     cup: { value: '250', unit: 'ml' },
     bowl: { value: '400', unit: 'ml' },
   });
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState(null);
+
+  // Load existing kitchen units on component mount
+  useEffect(() => {
+    loadKitchenUnits();
+  }, []);
+
+  const loadKitchenUnits = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      
+      // Test connection first
+      const isConnected = await SimpleUnitService.testConnection();
+      if (!isConnected) {
+        setError('Backend server not available. Using default values. Please start the backend server.');
+        setLoading(false);
+        return;
+      }
+      
+      const businessId = SimpleUnitService.getBusinessId();
+      const savedUnits = await SimpleUnitService.getKitchenUnits(businessId);
+      
+      if (savedUnits) {
+        setUnits(savedUnits);
+        setError(null); // Clear any previous errors
+      }
+    } catch (error) {
+      console.error('Failed to load kitchen units:', error);
+      setError('Failed to load saved kitchen units. Using defaults.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const saveKitchenUnits = async () => {
+    try {
+      setSaving(true);
+      setError(null);
+      const businessId = SimpleUnitService.getBusinessId();
+      await SimpleUnitService.saveKitchenUnits(businessId, units);
+      console.log('Kitchen units saved successfully');
+    } catch (error) {
+      console.error('Failed to save kitchen units:', error);
+      setError('Failed to save kitchen units. Please try again.');
+      throw error; // Re-throw to prevent navigation
+    } finally {
+      setSaving(false);
+    }
+  };
 
   const [openDropdown, setOpenDropdown] = useState(null);
 
@@ -63,8 +116,33 @@ const KitchenUnitsStep = ({ goTo }) => {
           <p style={{ color: '#666' }}>
             Enter the conversions for your kitchen's tools. We'll use these to get your recipes exactly right.
           </p>
+          {error && (
+            <div style={{
+              backgroundColor: '#ffebee',
+              color: '#c62828',
+              padding: '10px',
+              borderRadius: '8px',
+              marginTop: '10px',
+              fontSize: '14px'
+            }}>
+              {error}
+            </div>
+          )}
         </div>
 
+        {loading ? (
+          <div style={{
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            height: '200px',
+            color: '#666'
+          }}>
+            <div>Loading kitchen units...</div>
+          </div>
+        ) : (
+
+        <>
         {Object.entries(units).map(([key, obj]) => (
           <div key={key} style={{ marginBottom: '20px' }}>
             <label style={{ fontWeight: 'bold', display: 'block', marginBottom: '8px' }}>
@@ -142,6 +220,8 @@ const KitchenUnitsStep = ({ goTo }) => {
             </div>
           </div>
         ))}
+        </>
+        )}
       </div>
 
       {/* Navigation buttons */}
@@ -178,20 +258,29 @@ const KitchenUnitsStep = ({ goTo }) => {
             flex: 1,
             marginLeft: '10px',
             padding: '12px',
-            backgroundColor: 'black',
+            backgroundColor: saving ? '#666' : 'black',
             color: 'white',
             fontWeight: 'bold',
             border: 'none',
             borderRadius: '10px',
-            cursor: 'pointer',
+            cursor: saving ? 'not-allowed' : 'pointer',
             transition: 'transform 0.2s',
             boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)' // shadow added
           }}
-          onClick={() => goTo('map2')}
-          onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.05)'}
+          onClick={async () => {
+            if (saving) return;
+            try {
+              await saveKitchenUnits();
+              goTo('map2');
+            } catch (error) {
+              // Error is already handled in saveKitchenUnits
+            }
+          }}
+          onMouseEnter={e => !saving && (e.currentTarget.style.transform = 'scale(1.05)')}
           onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
+          disabled={saving}
         >
-          Next &#8594;
+          {saving ? 'Saving...' : 'Next &#8594;'}
         </button>
       </div>
     </div>

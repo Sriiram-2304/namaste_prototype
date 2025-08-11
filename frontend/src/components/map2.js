@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { FaChevronDown } from 'react-icons/fa';
+import UnitMappingService from '../services/unitMappingService';
 
 const unitOptions = ['ml', 'gm', 'ltr', 'kg'];
 const containerOptions = ['cartons', 'packets', 'boxes'];
@@ -7,10 +8,67 @@ const itemOptions = ['Olive Oil', 'Chicken Breast', 'Tomatoes', 'Rice', 'Onions'
 
 const SupplierConversions = ({ goTo }) => {
   const [conversions, setConversions] = useState([
-    { item: 'Olive Oil', containerType: 'cartons', quantity: 1000, unit: 'ml' },
+    { item: '', containerType: '', quantity: 0, unit: '' },
   ]);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState(null);
   const [dropdowns, setDropdowns] = useState({});
   const [searchTerms, setSearchTerms] = useState({});
+
+  // Load existing supplier conversions on component mount
+  useEffect(() => {
+    loadSupplierConversions();
+  }, []);
+
+  const loadSupplierConversions = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      const businessId = UnitMappingService.getBusinessId();
+      const savedConversions = await UnitMappingService.getSupplierConversions(businessId);
+      
+      if (savedConversions && savedConversions.length > 0) {
+        setConversions(savedConversions);
+      } else {
+        // Keep default empty conversion if no saved data
+        setConversions([{ item: '', containerType: '', quantity: 0, unit: '' }]);
+      }
+    } catch (error) {
+      console.error('Failed to load supplier conversions:', error);
+      setError('Failed to load saved conversions. You can still create new ones.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const saveSupplierConversions = async () => {
+    try {
+      setSaving(true);
+      setError(null);
+      
+      // Filter out incomplete conversions
+      const validConversions = conversions.filter(conv => 
+        conv.item && conv.containerType && conv.quantity > 0 && conv.unit
+      );
+      
+      if (validConversions.length === 0) {
+        setError('Please add at least one complete conversion before proceeding.');
+        return false;
+      }
+      
+      const businessId = UnitMappingService.getBusinessId();
+      await UnitMappingService.saveSupplierConversions(businessId, validConversions);
+      console.log('Supplier conversions saved successfully');
+      return true;
+    } catch (error) {
+      console.error('Failed to save supplier conversions:', error);
+      setError('Failed to save conversions. Please try again.');
+      return false;
+    } finally {
+      setSaving(false);
+    }
+  };
 
   const toggleDropdown = (index, type) => {
     setDropdowns(prev => ({
@@ -96,10 +154,34 @@ const SupplierConversions = ({ goTo }) => {
             How do you buy from suppliers?
           </h3>
           <p style={{ fontSize: '14px', color: '#6B7280' }}>
-            For each item, tell us how a vendor’s unit (like a carton) converts to your base unit (like packets).
+            For each item, tell us how a vendor's unit (like a carton) converts to your base unit (like packets).
           </p>
+          {error && (
+            <div style={{
+              backgroundColor: '#ffebee',
+              color: '#c62828',
+              padding: '10px',
+              borderRadius: '8px',
+              marginTop: '10px',
+              fontSize: '14px'
+            }}>
+              {error}
+            </div>
+          )}
         </div>
 
+        {loading ? (
+          <div style={{
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            height: '200px',
+            color: '#666'
+          }}>
+            <div>Loading supplier conversions...</div>
+          </div>
+        ) : (
+        <>
         {conversions.map((conversion, index) => (
           <div key={index} style={{ marginBottom: '40px', position: 'relative' }}>
             {/* Item */}
@@ -386,6 +468,8 @@ const SupplierConversions = ({ goTo }) => {
         >
           <span style={{ fontSize: '20px' }}>+</span> Add Conversion
         </button>
+        </>
+        )}
       </div>
 
       <div style={{
@@ -395,34 +479,52 @@ const SupplierConversions = ({ goTo }) => {
         maxWidth: '500px',
         padding: '20px 0'
       }}>
-        {['Back', 'Next'].map((label, i) => (
-          <button
-            key={label}
-            style={{
-              flex: 1,
-              margin: i === 0 ? '0 10px 0 0' : '0 0 0 10px',
-              padding: '12px',
-              backgroundColor: i === 0 ? 'white' : 'black',
-              color: i === 0 ? 'black' : 'white',
-              fontWeight: 'bold',
-              border: i === 0 ? '2px solid black' : 'none',
-              borderRadius: '10px',
-              cursor: 'pointer',
-              transition: 'transform 0.2s',
-            }}
-            onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.03)'}
-            onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1.0)'}
-            onClick={() => {
-              if (i === 0) {
-                goTo && goTo('map1');
-              } else {
-                goTo && goTo('map3');
-              }
-            }}
-          >
-            {i === 0 ? '← Back' : 'Finish Setup →'}
-          </button>
-        ))}
+        <button
+          style={{
+            flex: 1,
+            margin: '0 10px 0 0',
+            padding: '12px',
+            backgroundColor: 'white',
+            color: 'black',
+            fontWeight: 'bold',
+            border: '2px solid black',
+            borderRadius: '10px',
+            cursor: 'pointer',
+            transition: 'transform 0.2s',
+          }}
+          onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.03)'}
+          onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1.0)'}
+          onClick={() => goTo && goTo('map1')}
+        >
+          ← Back
+        </button>
+
+        <button
+          style={{
+            flex: 1,
+            margin: '0 0 0 10px',
+            padding: '12px',
+            backgroundColor: saving ? '#666' : 'black',
+            color: 'white',
+            fontWeight: 'bold',
+            border: 'none',
+            borderRadius: '10px',
+            cursor: saving ? 'not-allowed' : 'pointer',
+            transition: 'transform 0.2s',
+          }}
+          onMouseEnter={(e) => !saving && (e.currentTarget.style.transform = 'scale(1.03)')}
+          onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1.0)'}
+          onClick={async () => {
+            if (saving) return;
+            const success = await saveSupplierConversions();
+            if (success) {
+              goTo && goTo('map3');
+            }
+          }}
+          disabled={saving}
+        >
+          {saving ? 'Saving...' : 'Finish Setup →'}
+        </button>
       </div>
     </div>
   );
