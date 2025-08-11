@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+/*import React, { useState } from 'react';
 import './App.css';
 import MapStep1 from './components/map';
 import KitchenUnitsStep from './components/map1';
@@ -32,6 +32,20 @@ function App() {
           <RecipeListScreen goTo={goTo} />
         )}
       </main>
+    </div>
+  );
+}
+
+export default App;
+*/
+
+import React from "react";
+import Abc from "./components/itemmap"; // assuming your main component file is Abc.js
+
+function App() {
+  return (
+    <div className="App">
+      <Abc />
     </div>
   );
 }

@@ -15,7 +15,7 @@ const RecipeListScreen = () => {
         { name: 'Basmati Rice', quantity: 1000, unit: 'g' },
         { name: 'Chicken (Bone-in)', quantity: 1.5, unit: 'kg' },
         { name: 'Ginger Garlic Paste', quantity: 3, unit: 'tbsp' },
-        { name: 'Onions', quantity: 4, unit: 'med' },
+        { name: 'Onions', quantity: 4, unit: 'kg' },
         { name: 'Garam Masala', quantity: 2, unit: 'tsp' },
       ],
     },
@@ -31,11 +31,11 @@ const RecipeListScreen = () => {
       ingredients: [
         { name: 'Palak', quantity: 500, unit: 'g' },
         { name: 'Paneer', quantity: 250, unit: 'g' },
-        { name: 'Onions', quantity: 2, unit: 'med' },
-        { name: 'Tomatoes', quantity: 3, unit: 'med' },
-        { name: 'Garlic', quantity: 4, unit: 'cloves' },
-        { name: 'Ginger', quantity: 1, unit: 'inch' },
-        { name: 'Green Chili', quantity: 2, unit: 'pcs' },
+        { name: 'Onions', quantity: 2, unit: 'kg' },
+        { name: 'Tomatoes', quantity: 3, unit: 'g' },
+        { name: 'Garlic', quantity: 4, unit: 'g' },
+        { name: 'Ginger', quantity: 1, unit: 'kg' },
+        { name: 'Green Chili', quantity: 2, unit: 'g' },
         { name: 'Garam Masala', quantity: 1, unit: 'tsp' },
       ],
     },
@@ -113,7 +113,7 @@ const RecipeListScreen = () => {
   };
 
   const handleConfirmAndContinue = () => {
-    if (confirmCount >= 2) {
+    if (confirmCount >= 2 || selectedRecipe.status === 'confirmed') {
       setConfirmCount(0);
       setSelectedRecipe(null);
       setEditingIngredientIndex(null);
@@ -191,7 +191,7 @@ const RecipeListScreen = () => {
                       onChange={(e) => setFormData({ ...formData, unit: e.target.value })}
                       style={{ border: '1px solid #ccc', borderRadius: 6, padding: 4 }}
                     >
-                      {['g', 'kg', 'ml', 'L', 'tsp', 'tbsp', 'med', 'pcs', 'inch', 'cloves'].map((unit) => (
+                      {['g', 'kg', 'ml', 'L', 'tsp', 'tbsp'].map((unit) => (
                         <option key={unit} value={unit}>
                           {unit}
                         </option>
@@ -306,7 +306,23 @@ const RecipeListScreen = () => {
 
   return (
     <div style={{ padding: 16, maxWidth: 400, margin: '0 auto', fontFamily: 'sans-serif' }}>
-      <h3 style={{ marginBottom: 10 }}>Recipe List</h3>
+      <div style={{ display: 'flex', alignItems: 'center', marginBottom: 10 }}>
+        <button
+          onClick={() => window.history.back()}
+          style={{
+            background: 'none',
+            border: 'none',
+            cursor: 'pointer',
+            marginRight: 10,
+            padding: 0,
+          }}
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 18L9 12L15 6" stroke="#000" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </button>
+        <h3 style={{ margin: 0 }}>Recipe List</h3>
+      </div>
       <input
         type="text"
         placeholder="Search ingredients..."
