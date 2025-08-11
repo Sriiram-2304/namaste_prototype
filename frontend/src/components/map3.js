@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 
-const UnitMappingComplete = () => {
+const UnitMappingComplete = ({ goTo }) => {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -142,7 +142,7 @@ const UnitMappingComplete = () => {
             }}
             onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.03)'}
             onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1.0)'}
-            onClick={() => window.location.href = '/dashboard'}
+            onClick={() => goTo('dashboard')}
           >
             Go to Dashboard
           </button>

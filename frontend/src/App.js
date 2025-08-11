@@ -1,75 +1,35 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import './App.css';
-import InventoryOverview from './components/InventoryOverview';
-import LoginScreen from './components/LoginScreen';
-import SignUpScreen from './components/SignUpScreen';
-import ForgotPasswordScreen from './components/ForgotPasswordScreen';
-import { checkDatabaseStatus, logStartupInfo } from './services/dbStatusService';
-import authService from './services/authService';
+import MapStep1 from './components/map';
+import KitchenUnitsStep from './components/map1';
+import SupplierConversions from './components/map2';
+import UnitMappingComplete from './components/map3';
+import RecipeListScreen from './components/itemmap';
 
 function App() {
-  const [screen, setScreen] = useState('login');
-  const [user, setUser] = useState(null);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [currentStep, setCurrentStep] = useState('map');
 
-  useEffect(() => {
-    // Log startup information and check database status
-    logStartupInfo();
-    
-    // Clear any existing auth data on page refresh
-    authService.logout();
-    setUser(null);
-    setIsAuthenticated(false);
-    setScreen('login');
-    
-    // Check database status after a short delay to ensure backend is ready
-    const checkDB = async () => {
-      await new Promise(resolve => setTimeout(resolve, 1000)); // Wait 1 second
-      await checkDatabaseStatus();
-    };
-    
-    checkDB();
-  }, []);
-
-  const handleLogin = (userData) => {
-    console.log('Login successful:', userData);
-    setUser(userData);
-    setIsAuthenticated(true);
-    setScreen('inventory');
+  const goTo = (step) => {
+    setCurrentStep(step);
   };
-
-
 
   return (
     <div className="App">
       <main className="app-main">
-        {screen === 'login' && (
-          <LoginScreen
-            onLogin={handleLogin}
-            onForgotPassword={() => setScreen('forgot')}
-            onSignUp={() => setScreen('signup')}
-          />
+        {currentStep === 'map' && (
+          <MapStep1 goTo={goTo} />
         )}
-        {screen === 'signup' && (
-          <SignUpScreen
-            onBack={() => setScreen('login')}
-            onSignUp={(data) => {
-              // Signup successful, redirect to login
-              console.log('Signup successful:', data);
-              setScreen('login');
-            }}
-          />
+        {currentStep === 'map1' && (
+          <KitchenUnitsStep goTo={goTo} />
         )}
-        {screen === 'forgot' && (
-          <ForgotPasswordScreen
-            onBack={() => setScreen('login')}
-            onSendReset={(email) => alert('Reset link sent to: ' + email)}
-          />
+        {currentStep === 'map2' && (
+          <SupplierConversions goTo={goTo} />
         )}
-        {screen === 'inventory' && (
-          <InventoryOverview 
-            user={user}
-          />
+        {currentStep === 'map3' && (
+          <UnitMappingComplete goTo={goTo} />
+        )}
+        {currentStep === 'dashboard' && (
+          <RecipeListScreen goTo={goTo} />
         )}
       </main>
     </div>
