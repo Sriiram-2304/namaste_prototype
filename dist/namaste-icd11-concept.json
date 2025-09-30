@@ -1,0 +1,112 @@
+{
+  "resourceType": "ConceptMap",
+  "id": "namaste-icd11-mapping",
+  "url": "http://example.org/ConceptMap/namaste-icd11",
+  "identifier": {
+    "system": "urn:ietf:rfc:3986",
+    "value": "urn:uuid:b2b7ca09-45e2-429b-9910-7ccf9501942e"
+  },
+  "version": "1.0.0",
+  "name": "NAMASTE_ICD11_Mapping",
+  "title": "NAMASTE to ICD-11 Terminology Mapping",
+  "status": "active",
+  "experimental": false,
+  "date": "2025-09-29T12:26:54.615Z",
+  "publisher": "FHIR Terminology Service Demo",
+  "description": "Maps NAMASTE codes to ICD-11 Biomedicine and Traditional Medicine codes",
+  "purpose": "Dual coding support for Indian medical terminology",
+  "sourceUri": "http://example.org/namaste",
+  "targetUri": "http://id.who.int/icd11/mms",
+  "group": [
+    {
+      "source": "http://example.org/namaste",
+      "target": "http://id.who.int/icd11/mms",
+      "element": [
+        {
+          "code": "NAM001",
+          "display": "Diabetes mellitus type 2",
+          "target": [
+            {
+              "code": "5A11",
+              "display": "Type 2 diabetes mellitus",
+              "equivalence": "equivalent",
+              "comment": "ICD-11 Biomedicine coding"
+            },
+            {
+              "code": "TM2-5A11",
+              "display": "Madhumeha (Sweet urine disease)",
+              "equivalence": "equivalent",
+              "comment": "ICD-11 Traditional Medicine Module 2 coding"
+            }
+          ]
+        },
+        {
+          "code": "NAM002",
+          "display": "Hypertension essential",
+          "target": [
+            {
+              "code": "BA00.Z",
+              "display": "Essential hypertension, unspecified",
+              "equivalence": "equivalent",
+              "comment": "ICD-11 Biomedicine coding"
+            },
+            {
+              "code": "TM2-BA00",
+              "display": "Rakta Gata Vata (Blood pressure disorder)",
+              "equivalence": "equivalent",
+              "comment": "ICD-11 Traditional Medicine Module 2 coding"
+            }
+          ]
+        },
+        {
+          "code": "NAM003",
+          "display": "Bronchial asthma",
+          "target": [
+            {
+              "code": "CA23.0",
+              "display": "Allergic asthma",
+              "equivalence": "equivalent",
+              "comment": "ICD-11 Biomedicine coding"
+            },
+            {
+              "code": "TM2-CA23",
+              "display": "Tamaka Shvasa (Bronchial breathing disorder)",
+              "equivalence": "equivalent",
+              "comment": "ICD-11 Traditional Medicine Module 2 coding"
+            }
+          ]
+        },
+        {
+          "code": "NAM004",
+          "display": "Fever unspecified",
+          "target": [
+            {
+              "code": "MG26.0",
+              "display": "Fever of unknown origin",
+              "equivalence": "equivalent",
+              "comment": "ICD-11 Biomedicine coding"
+            }
+          ]
+        },
+        {
+          "code": "NAM005",
+          "display": "COVID-19 infection",
+          "target": [
+            {
+              "code": "RA01.0",
+              "display": "COVID-19, virus identified",
+              "equivalence": "equivalent",
+              "comment": "ICD-11 Biomedicine coding"
+            },
+            {
+              "code": "TM2-RA01",
+              "display": "Janapadodhwamsa Jwara (Epidemic fever)",
+              "equivalence": "equivalent",
+              "comment": "ICD-11 Traditional Medicine Module 2 coding"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+/* Patient OTP Verification Screen */
+.patient-verify-root { min-height:100vh; display:flex; align-items:center; justify-content:center; background:#f5f7fb; font-family:'Segoe UI', system-ui, sans-serif; }
+.pv-card { background:#fff; width:100%; max-width:480px; padding:60px 48px 70px; border-radius:30px; text-align:center; box-shadow:0 14px 40px -18px rgba(0,0,0,.2); position:relative; }
+.pv-card h1 { margin:26px 0 14px; font-size:28px; letter-spacing:.6px; }
+.pv-card p { margin:0 0 20px; font-size:15px; line-height:1.55; color:#333; }
+.pv-card .note { font-size:11px; letter-spacing:.5px; color:#777; text-transform:uppercase; }
+.spinner { width:70px; height:70px; border:8px solid #e0e4e8; border-top-color:#f58220; border-radius:50%; animation:spin 1s linear infinite; margin:0 auto; }
+@keyframes spin { to { transform:rotate(360deg); } }

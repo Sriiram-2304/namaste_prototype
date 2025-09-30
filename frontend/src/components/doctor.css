@@ -1,0 +1,78 @@
+/* Doctor Dashboard Styles (Vaidya Link) */
+:root {
+  --doc-bg: #f3f6fa;
+  --doc-surface: #ffffff;
+  --doc-primary: #000000; /* switched from blue to black */
+  --doc-accent: #f58220;
+  --doc-border: #d9e2ec;
+  --doc-success: #2e7d32;
+  --doc-warn: #f9a825;
+}
+
+.doctor-dashboard-root { padding: 26px 28px 50px; background: var(--doc-bg); min-height: 100vh; font-family: 'Segoe UI', system-ui, sans-serif; }
+
+.doctor-topbar { display:flex; align-items:center; background: var(--doc-surface); padding:12px 18px; border-radius:14px; box-shadow:0 4px 14px -6px rgba(0,0,0,0.08); margin-bottom:22px; gap:18px; }
+.back-btn { background:#fff; border:1px solid var(--doc-border); padding:0 16px; border-radius:12px; cursor:pointer; font-size:14px; font-weight:600; color:#2f4b63; box-shadow:0 2px 6px -3px rgba(0,0,0,0.12); display:flex; align-items:center; height:42px; line-height:1; }
+.back-btn:hover { background:#f0f4fa; border-color:#b9c8d6; }
+.logo-badge { background:#000; color:#fff; font-weight:700; width:42px; height:42px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:18px; }
+.search-box { flex:1; position:relative; }
+.search-box input { width:100%; padding:10px 14px; border:1px solid var(--doc-border); border-radius:10px; font-size:14px; }
+.nav-links { display:flex; gap:18px; font-size:14px; }
+.nav-links a { text-decoration:none; color:#000; font-weight:500; }
+.nav-links a.active { color: var(--doc-primary); font-weight:600; position:relative; }
+.nav-links a.active:after { content:''; position:absolute; left:0; right:0; bottom:-6px; height:3px; background: var(--doc-primary); border-radius:3px; }
+.user-chip { display:flex; align-items:center; gap:10px; padding:6px 12px 6px 6px; background: var(--doc-surface); border:1px solid var(--doc-border); border-radius:30px; }
+.user-chip img { width:34px; height:34px; border-radius:50%; object-fit:cover; }
+.user-chip .name { font-size:13px; font-weight:600; }
+
+/* Shared brand wordmark (imported also in dashboard) */
+.brand-wordmark { font-family:'Segoe UI','Poppins','Helvetica Neue',Arial,sans-serif; font-weight:700; letter-spacing:.5px; color:#000; display:inline-block; }
+.brand-wordmark span { background:linear-gradient(90deg,#f58220,#ff9f40); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+.grid { display:grid; grid-template-columns: repeat(auto-fill,minmax(310px,1fr)); gap:22px; }
+.widget { background: var(--doc-surface); border-radius:16px; padding:20px 22px 22px; box-shadow:0 6px 18px -8px rgba(0,0,0,0.1); position:relative; display:flex; flex-direction:column; }
+.widget h3 { margin:0 0 14px; font-size:16px; letter-spacing:.3px; color:#000; display:flex; align-items:center; gap:8px; }
+.badge-pill { display:inline-block; background:#000; color:#fff; padding:4px 10px 5px; font-size:11px; border-radius:6px; letter-spacing:.5px; font-weight:600; }
+.button-primary { background: var(--doc-accent); color:#fff; border:none; padding:10px 16px; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer; box-shadow:0 4px 10px -4px rgba(245,130,32,0.55); }
+.button-primary:hover { background:#e07216; }
+.table { width:100%; border-collapse:collapse; font-size:13px; }
+.table th { text-align:left; padding:10px 10px; font-weight:600; color:#42556a; font-size:11px; letter-spacing:.8px; text-transform:uppercase; }
+.table td { padding:9px 10px; border-top:1px solid var(--doc-border); }
+.status-dot { width:10px; height:10px; border-radius:50%; display:inline-block; margin-right:6px; background: var(--doc-success); }
+.status-dot.wait { background: var(--doc-warn); }
+.inline-actions a { font-size:12px; margin-right:10px; text-decoration:none; font-weight:600; color: var(--doc-primary); }
+.inline-actions a:hover { text-decoration:underline; }
+.view-report-btn { background:#f58220; color:#fff; border:none; padding:8px 14px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer; }
+.view-report-btn:hover { background:#e07017; }
+
+/* Up Next Action Buttons */
+.upnext-actions { margin-top:24px; display:flex; flex-direction:column; align-items:center; gap:18px; }
+.upnext-actions .big-btn { width:280px; max-width:100%; padding:18px 24px; font-size:16px; border-radius:14px; }
+.upnext-actions .big-btn.secondary { background:#fff; color:#000; border:2px solid #000; box-shadow:none; }
+.upnext-actions .big-btn.secondary:hover { background:#eef3fa; }
+
+/* Up Next Card */
+.up-next-card { margin-top:18px; background: #ffffff; border:1px solid #e3e8ef; border-radius:24px; padding:34px 40px 42px; position:relative; box-shadow:0 10px 32px -18px rgba(0,0,0,.15),0 4px 14px -8px rgba(0,0,0,.08); }
+.up-next-body { max-width:520px; margin:0 auto; text-align:center; }
+.up-next-card:before { content:""; position:absolute; top:0; left:0; right:0; height:10px; background:linear-gradient(90deg,#f58220,#ff9f40); border-top-left-radius:24px; border-top-right-radius:24px; }
+.up-next-card .upnext-actions { margin-top:30px; }
+.up-next-card .big-btn.secondary { border:2px solid #1d2730; color:#1d2730; }
+.up-next-card .big-btn.secondary:hover { background:#f4f7fa; }
+
+.large-card { grid-column: span 2; }
+@media (max-width:860px){ .large-card { grid-column: span 1; } }
+
+.subtitle { font-size:12px; color:#5d6b78; margin-top:-6px; margin-bottom:14px; letter-spacing:.5px; }
+.metrics { display:flex; gap:18px; }
+.metric { flex:1; background:#f0f4fa; padding:14px 16px 16px; border-radius:14px; text-align:center; }
+.metric h4 { margin:0 0 6px; font-size:12px; color:#000; letter-spacing:.8px; text-transform:uppercase; }
+.metric .value { font-size:26px; font-weight:700; color:#000; }
+
+.action-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px; }
+.action-item { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; }
+.action-item .info { font-size:12px; line-height:1.4; color:#000; }
+.action-item .tag { background:#eef3fa; padding:2px 8px 3px; border-radius:6px; font-size:10px; font-weight:600; letter-spacing:.7px; }
+.action-item button { background:#fff; border:1px solid var(--doc-border); padding:6px 10px; font-size:11px; font-weight:600; border-radius:6px; cursor:pointer; }
+.action-item button:hover { border-color: var(--doc-primary); color: var(--doc-primary); }
+
+.footer-note { margin-top:32px; text-align:center; font-size:11px; color:#7a8b98; }

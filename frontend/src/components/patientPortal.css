@@ -1,0 +1,39 @@
+/* Patient Portal - Read Only */
+.patient-portal-root { min-height:100vh; padding:50px 30px 80px; background:#f6f7f9; font-family:'Segoe UI', system-ui, sans-serif; }
+.pp-header { text-align:center; margin-bottom:40px; }
+.pp-header h1 { margin:0 0 10px; font-size:36px; letter-spacing:.6px; }
+.pp-header .sub { margin:0; font-size:15px; color:#555; }
+.pp-card { background:#fff; max-width:760px; margin:0 auto; padding:40px 46px 60px; border-radius:26px; box-shadow:0 18px 50px -18px rgba(0,0,0,.18); }
+.pp-card h2 { margin-top:0; font-size:24px; }
+.report-list { list-style:none; margin:0 0 20px; padding:0; display:flex; flex-direction:column; gap:18px; }
+.report-item { padding:16px 18px 18px; border:1px solid #e3e6ea; border-radius:14px; background:#fcfcfd; }
+.report-item .when { font-size:12px; letter-spacing:.6px; text-transform:uppercase; color:#777; margin-bottom:6px; }
+.report-item .what { font-size:16px; font-weight:600; margin-bottom:6px; }
+.report-item .detail { font-size:14px; line-height:1.5; color:#333; }
+.report-item.highlight-new { background:#fff8f1; border-color:#ffc891; box-shadow:0 4px 14px -6px rgba(245,130,32,0.35); }
+.badge-new { display:inline-block; margin-left:10px; background:#f58220; color:#fff; font-size:10px; padding:3px 8px 4px; border-radius:20px; vertical-align:middle; letter-spacing:.7px; }
+.doctor-note { margin-top:34px; padding:16px 18px; background:#fff5eb; border:1px solid #ffd7b0; border-radius:14px; font-size:14px; }
+.back-btn { margin-top:30px; background:#f58220; border:none; color:#fff; padding:14px 26px; border-radius:14px; font-size:15px; font-weight:600; cursor:pointer; }
+.back-btn:hover { background:#e07216; }
+/* Update metadata lines inside latest diagnoses */
+.update-meta { margin-top:14px; font-size:11px; letter-spacing:.4px; display:flex; gap:18px; flex-wrap:wrap; }
+.update-meta .updated-by { color:#444; }
+.update-meta .updated-time { color:#666; font-style:italic; }
+
+/* Detailed Latest EMR Card */
+.pp-latest-card { background:#fff8f1; border:1px solid #ffc891; border-radius:18px; padding:34px 38px 30px; margin-bottom:38px; box-shadow:0 8px 26px -10px rgba(245,130,32,0.35),0 4px 12px -6px rgba(0,0,0,0.08); }
+.pp-latest-date { text-align:center; font-size:11px; font-weight:600; letter-spacing:1px; color:#5d6874; margin-top:-4px; margin-bottom:14px; }
+.pp-latest-title-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px; margin-bottom:10px; }
+.pp-latest-title { font-size:18px; font-weight:700; }
+.pp-latest-badge { background:#ffb24d; color:#222; font-size:10px; font-weight:600; padding:4px 10px 4px; border-radius:6px; letter-spacing:.5px; }
+.pp-latest-main { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:center; margin-bottom:22px; }
+.pp-code-chip { background:#4d69d6; color:#fff; font-size:11px; font-weight:600; padding:4px 9px 5px; border-radius:6px; letter-spacing:.5px; }
+.pp-term { font-weight:600; font-size:16px; }
+.pp-targets { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); margin-bottom:8px; }
+.pp-target { background:#f6f8fc; border:1px solid #e3e7ef; padding:14px 16px 16px; border-radius:14px; text-align:center; }
+.pp-t-code { display:inline-block; background:#eef1f8; padding:3px 6px 4px; font-size:11px; border-radius:4px; font-family:monospace; margin-bottom:8px; border:1px solid #d9dde6; }
+.pp-t-display { display:block; font-size:12px; line-height:15px; color:#394654; }
+.pp-audit { text-align:center; font-size:11px; color:#596673; margin-top:18px; font-style:italic; }
+
+/* Distinguish older list */
+.report-list.older { margin-top:10px; }

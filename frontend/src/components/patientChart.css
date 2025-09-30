@@ -1,0 +1,61 @@
+/* Simple Patient Chart Placeholder */
+.patient-chart-root { min-height:100vh; background:#f5f7fb; display:flex; flex-direction:column; font-family:'Segoe UI', system-ui, sans-serif; }
+.patient-chart-header { background:#000; color:#fff; padding:18px 28px; display:flex; justify-content:space-between; align-items:center; }
+.patient-chart-header h1 { margin:0; font-size:20px; letter-spacing:.5px; }
+.patient-chart-header button { background:#f58220; border:none; color:#fff; padding:10px 16px; border-radius:10px; font-weight:600; cursor:pointer; }
+.patient-chart-header button:hover { background:#e2741a; }
+.patient-chart-content { flex:1; padding:40px 34px 60px; display:flex; justify-content:center; align-items:flex-start; }
+.chart-card { background:#fff; padding:50px 60px 70px; border-radius:32px; box-shadow:0 20px 60px -25px rgba(0,0,0,.18),0 8px 24px -10px rgba(0,0,0,.08); width:100%; max-width:1100px; }
+.chart-card h2 { margin-top:0; font-size:24px; }
+.placeholder { margin-top:14px; font-size:14px; color:#4c5b6a; line-height:1.6; }
+
+/* Recent Reports */
+.section-title { font-size:26px; letter-spacing:.5px; margin:0 0 6px; }
+.reports-list { display:flex; flex-direction:column; gap:28px; }
+.report-card { background:#ffffff; border:1px solid #e2e6ed; border-radius:16px; padding:30px 34px 26px; position:relative; box-shadow:0 6px 24px -10px rgba(0,0,0,.08); }
+.report-card.new-report { background:#fff9f4; border-color:#f8c892; }
+.report-date { font-size:11px; font-weight:600; letter-spacing:1px; color:#6b7785; text-align:center; margin-top:-4px; margin-bottom:10px; }
+.report-title-row { display:flex; align-items:center; gap:12px; justify-content:center; }
+.report-title { font-size:17px; font-weight:700; text-align:center; }
+.report-badge { background:#f58220; color:#fff; font-size:10px; font-weight:600; padding:4px 10px 4px; border-radius:24px; letter-spacing:.5px; }
+.report-body { text-align:center; font-size:14px; margin-top:14px; font-weight:500; }
+.report-body.small { font-weight:400; color:#2f3c49; }
+.report-meta { display:flex; gap:14px; align-items:center; font-size:11px; color:#424f5c; margin-top:22px; justify-content:flex-start; }
+.report-meta strong { font-weight:700; }
+.dot-sep::before { content:'\2022'; color:#b0b7bf; }
+
+/* Report Update UI */
+.update-report-btn { margin-top:10px; background:#f58220; border:none; color:#fff; padding:14px 26px; border-radius:14px; font-size:15px; font-weight:600; cursor:pointer; }
+.update-report-btn:hover { background:#e07216; }
+.report-update-box { margin-top:18px; background:#fff7ef; border:1px solid #ffd7b0; padding:24px 26px 30px; border-radius:18px; max-width:520px; }
+.rub-header { font-size:14px; font-weight:600; margin-bottom:10px; letter-spacing:.5px; }
+.rub-input { width:100%; padding:14px 16px; border:1px solid #e0c8b0; border-radius:12px; font-size:14px; outline:none; }
+.rub-input:focus { border-color:#f58220; box-shadow:0 0 0 3px rgba(245,130,32,.35); }
+.rub-suggestions { list-style:none; margin:12px 0 0; padding:0; border:1px solid #e0c8b0; border-radius:12px; background:#fff; max-height:220px; overflow:auto; }
+.rub-suggestions li { padding:10px 14px; font-size:14px; cursor:pointer; }
+.rub-suggestions li:hover { background:#fff2e6; }
+.rub-suggestions .empty { color:#777; cursor:default; }
+.close-updater { margin-top:14px; background:#000; color:#fff; border:none; padding:10px 18px; border-radius:10px; font-size:13px; font-weight:600; cursor:pointer; }
+.close-updater:hover { background:#222; }
+
+/* Diagnosis Section */
+.diagnosis-section { margin-top:70px; }
+.diagnosis-section h3 { margin:0 0 18px; font-size:20px; letter-spacing:.5px; }
+.diagnosis-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:20px; }
+.diagnosis-item { background:#ffffff; border:1px solid #e3e7ef; border-radius:18px; padding:20px 22px 18px; box-shadow:0 4px 18px -6px rgba(0,0,0,.08); }
+.diag-top { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:12px; }
+.diag-remove-btn { margin-left:auto; background:#e14646; color:#fff; border:none; padding:6px 12px; font-size:11px; font-weight:600; border-radius:6px; cursor:pointer; letter-spacing:.5px; }
+.diag-remove-btn:hover { background:#c83a3a; }
+.diag-code { background:#4d69d6; color:#fff; font-size:11px; font-weight:600; padding:4px 9px 5px; border-radius:6px; letter-spacing:.5px; }
+.diag-term { font-weight:600; font-size:15px; }
+.diag-badge { background:#ffb24d; color:#222; font-size:10px; font-weight:600; padding:4px 8px 4px; border-radius:6px; letter-spacing:.5px; }
+.diag-badge:contains('DUAL') { background:#4cb963; color:#fff; }
+.diag-targets { display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); margin-bottom:10px; }
+.diag-target { background:#f6f8fc; border:1px solid #e3e7ef; padding:12px 14px 14px; border-radius:12px; }
+.t-code { display:inline-block; background:#eef1f8; padding:2px 6px 3px; font-size:11px; border-radius:4px; font-family:monospace; margin-bottom:6px; border:1px solid #d9dde6; }
+.t-display { display:block; font-size:12px; line-height:15px; color:#394654; }
+.diag-audit { font-size:11px; color:#596673; margin-top:4px; font-style:italic; }
+.report-dx-list { margin:18px 0 6px; display:flex; flex-direction:column; gap:8px; align-items:center; }
+.report-dx-item { display:flex; gap:10px; align-items:baseline; font-size:14px; }
+.report-dx-code { background:#4d69d6; color:#fff; font-size:10px; font-weight:600; padding:4px 8px 5px; border-radius:6px; letter-spacing:.5px; }
+.report-dx-term { font-weight:500; }

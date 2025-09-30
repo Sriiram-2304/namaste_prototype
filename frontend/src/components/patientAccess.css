@@ -1,0 +1,43 @@
+/* Patient Access (Enter Patient ID) Styles */
+:root {
+  --pa-primary:#000000; /* switched from blue to black */
+  --pa-accent:#f58220;
+  --pa-bg:#f5f7fb;
+  --pa-surface:#ffffff;
+  --pa-border:#d8e1ec;
+  --pa-success:#2e7d32;
+}
+
+.patient-access-root { min-height:100vh; display:flex; align-items:center; justify-content:center; background:var(--pa-bg); font-family:'Segoe UI', system-ui, sans-serif; padding:40px 20px; }
+
+.pa-card { width:100%; max-width:460px; background:var(--pa-surface); border-radius:24px; padding:46px 44px 50px; position:relative; box-shadow:0 10px 28px -10px rgba(0,0,0,.18),0 3px 8px rgba(0,0,0,.08); }
+.pa-card h1 { margin:0 0 8px; font-size:26px; letter-spacing:.4px; }
+.pa-card p.sub { margin:0 0 28px; font-size:14px; color:#5a6976; }
+
+.input-box { margin-bottom:24px; }
+.input-box label { display:block; font-size:13px; font-weight:600; letter-spacing:.4px; margin-bottom:8px; }
+.input-box input { width:100%; padding:16px 18px; font-size:16px; border:1px solid var(--pa-border); border-radius:14px; background:#fcfdff; outline:none; transition:border-color .2s, box-shadow .2s; }
+.input-box input:focus { border-color:var(--pa-primary); box-shadow:0 0 0 3px rgba(0,0,0,.25); }
+.small-hint { font-size:12px; color:#6b7b85; margin-top:6px; }
+
+.action-btn { width:100%; background:var(--pa-accent); color:#fff; border:none; padding:16px 10px; border-radius:16px; font-size:16px; font-weight:600; cursor:pointer; letter-spacing:.5px; box-shadow:0 8px 20px -8px rgba(245,130,32,.6); transition:background .25s, transform .18s; }
+.action-btn:hover { background:#e07419; }
+.action-btn:active { transform:translateY(2px); }
+.action-btn:disabled { opacity:.55; cursor:not-allowed; }
+
+.loading-box { margin-top:26px; background:#eef3fa; border:1px solid #d1dae4; padding:14px 16px; border-radius:14px; font-size:13px; display:flex; gap:12px; align-items:flex-start; }
+.spinner { width:22px; height:22px; border:3px solid #c6d2e0; border-top-color:#000; border-radius:50%; animation:spin 1s linear infinite; margin-top:2px; }
+@keyframes spin { to { transform:rotate(360deg); } }
+
+/* Popup */
+.pa-popup-overlay { position:fixed; inset:0; background:rgba(0,0,0,.45); display:flex; align-items:center; justify-content:center; z-index:1000; }
+.pa-popup { width:100%; max-width:420px; background:#ffffff; border-radius:24px; padding:40px 38px 44px; text-align:center; box-shadow:0 18px 60px -20px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.15); animation:pop .45s cubic-bezier(.18,.89,.32,1.28); }
+@keyframes pop { 0% { transform:scale(.85) translateY(14px); opacity:0; } 100% { transform:scale(1) translateY(0); opacity:1; } }
+.pa-popup h2 { margin:0 0 14px; font-size:24px; }
+.pa-popup p { margin:0 0 26px; font-size:14px; line-height:1.55; color:#485868; }
+.success-icon { width:70px; height:70px; border-radius:50%; background:linear-gradient(135deg,#2e7d32,#4caf50); display:flex; align-items:center; justify-content:center; color:#fff; font-size:38px; margin:0 auto 22px; box-shadow:0 8px 20px -10px rgba(46,125,50,.6); }
+.close-btn { background:#000; color:#fff; border:none; padding:14px 26px; border-radius:14px; font-size:15px; font-weight:600; cursor:pointer; box-shadow:0 6px 14px -6px rgba(0,0,0,.6); }
+.close-btn:hover { background:#222; }
+
+.back-link { display:block; margin-top:22px; font-size:12px; text-align:center; text-decoration:none; color:#56697a; }
+.back-link:hover { color:#000; }

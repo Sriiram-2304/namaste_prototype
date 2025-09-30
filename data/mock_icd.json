@@ -1,0 +1,32 @@
+{
+  "NAM001": {
+    "BIOMEDICINE_CODE": "5A11",
+    "BIOMEDICINE_TERM": "Type 2 diabetes mellitus",
+    "TM2_CODE": "TM2-5A11",
+    "TM2_TERM": "Madhumeha (Sweet urine disease)"
+  },
+  "NAM002": {
+    "BIOMEDICINE_CODE": "BA00.Z",
+    "BIOMEDICINE_TERM": "Essential hypertension, unspecified",
+    "TM2_CODE": "TM2-BA00",
+    "TM2_TERM": "Rakta Gata Vata (Blood pressure disorder)"
+  },
+  "NAM003": {
+    "BIOMEDICINE_CODE": "CA23.0",
+    "BIOMEDICINE_TERM": "Allergic asthma",
+    "TM2_CODE": "TM2-CA23",
+    "TM2_TERM": "Tamaka Shvasa (Bronchial breathing disorder)"
+  },
+  "NAM004": {
+    "BIOMEDICINE_CODE": "MG26.0",
+    "BIOMEDICINE_TERM": "Fever of unknown origin",
+    "TM2_CODE": null,
+    "TM2_TERM": null
+  },
+  "NAM005": {
+    "BIOMEDICINE_CODE": "RA01.0",
+    "BIOMEDICINE_TERM": "COVID-19, virus identified",
+    "TM2_CODE": "TM2-RA01",
+    "TM2_TERM": "Janapadodhwamsa Jwara (Epidemic fever)"
+  }
+}
